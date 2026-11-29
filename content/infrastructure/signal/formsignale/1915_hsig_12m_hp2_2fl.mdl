@@ -105,89 +105,15 @@ return {
 							name = "stange_2_12m_lod0_5",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.14, -0.24, 9.5, 1, },
 						},
-						{ 
-							animations = { 
-								green = { 
-									params = { 
-										id = "ani/fluegel_unten_auf.ani",
-									},
-									type = "FILE_REF",
-								},
-								red = { 
-									forward = false,
-									params = { 
-										id = "ani/fluegel_unten_zu.ani",
-									},
-									type = "FILE_REF",
-								},
-							},
-							materials = { "mat/formsignal.mtl", },
-							mesh = "msh/fluegel_mitte_lod0.msh",
-							name = "fluegel_mitte_lod0_6",
-							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.21, 0, 7.116, 1, },
-						},
-						{ 
-							animations = { 
-								green = { 
-									params = { 
-										id = "ani/stange_3_12m_auf.ani",
-									},
-									type = "FILE_REF",
-								},
-								red = { 
-									forward = false,
-									params = { 
-										id = "ani/stange_3_12m_zu.ani",
-									},
-									type = "FILE_REF",
-								},
-							},
-							materials = { "mat/formsignal.mtl", },
-							mesh = "msh/stange_3_12m_lod0.msh",
-							name = "stange_3_12m_lod0_7",
-							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.145, -0.24, 7, 1, },
-						},
 					},
 					name = "RootNode",
-					transf = { -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 4, -2.15, -0.2, 1, },
+					transf = { -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 4, 0, -0.2, 1, },
 				},
 				visibleFrom = 0,
 				visibleTo = 300,
 			},
 		},
-		metadata = { 
-			availability = { 
-				yearFrom = 1915,
-				yearTo = 1930,
-			},
-			category = { 
-				categories = { "Formsignal Einheitsbauform Weg 12m", },
-			},
-			cost = { 
-				price = 3000,
-			},
-			description = { 
-				description = _("Formsignal der Einheitsbauform fr Wegesinaliesierung ohne mastblende und Rangiersignal. masthhe 12m. Aufgestellt als Esig, Bksig und Asig zwischen 1915 und 1930."),
-				name = _("Formsig weg 12m Hp0/Hp3, 3 flgel"),
-			},
-			formSignale = { 
-				bstg = false,
-				exot = false,
-				ra11 = false,
-				schmal = false,
-				sh1 = false,
-				side = "right",
-				signalPole = "false",
-				vkb = false,
-				waypoint = false,
-				weg = true,
-				zs1 = false,
-				zs3Zs3v = false,
-			},
-			signal = { 
-				type = "PATH_SIGNAL",
-			},
-		},
+		metadata = { },
 		version = 2,
 	}
 end
