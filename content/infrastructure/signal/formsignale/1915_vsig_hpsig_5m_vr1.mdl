@@ -201,16 +201,6 @@ return {
 							name = "scheibe_links_rg_vsig_lod0_11",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.109, -0.011, 3.943, 1, },
 						},
-					},
-					name = "RootNode",
-					transf = { -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 1.5, 0, -0.2, 1, },
-				},
-				visibleFrom = 0,
-				visibleTo = 300,
-			},
-			{ 
-				node = { 
-					children = {
 						{ 
 							materials = { "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/mat/signaltafel.mtl", },
 							mesh = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/msh/pfosten_kurz_lod0.msh",
@@ -225,45 +215,13 @@ return {
 						},
 					},
 					name = "RootNode",
-					transf = { -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 1.5, 0, -0.35, 1, },
+					transf = { -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, -0.35, 1, },
 				},
 				visibleFrom = 0,
 				visibleTo = 300,
 			},
 		},
-		metadata = { 
-			availability = { 
-				yearFrom = 1915,
-				yearTo = 1930,
-			},
-			category = { 
-				categories = { "Formsignal Vorsignal 5m Anbau", },
-			},
-			cost = { 
-				price = 3000,
-			},
-			description = { 
-				description = _("Form Vorsignal zum Anbau an ein Hauptsignal mit der Hhe 10m oder 12m. masthhe 5m. Aufgestellt zwischen 1915 und 1930."),
-				name = _("Formsig Vsig 5m Anbau Vr0/vr1"),
-			},
-			formSignale = { 
-				bstg = false,
-				exot = false,
-				ra11 = false,
-				schmal = false,
-				sh1 = false,
-				side = "right",
-				signalPole = "false",
-				vkb = false,
-				waypoint = true,
-				weg = true,
-				zs1 = false,
-				zs3Zs3v = false,
-			},
-			signal = { 
-				type = "WAYPOINT",
-			},
-		},
+		metadata = { },
 		version = 2,
 	}
 end

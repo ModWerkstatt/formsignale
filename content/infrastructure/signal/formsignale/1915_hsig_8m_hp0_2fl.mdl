@@ -21,8 +21,8 @@ return {
 							name = "mast_8m_lod0_1",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, },
 						},
-						{ 
-							materials = { "mat/formsignal_grau.mtl", },
+						{
+							materials = { "mat/formsignal.mtl", },
 							mesh = "msh/fluegel_oben_lod0.msh",
 							name = "fluegel_oben_lod0_2",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.13, 0, 8.096, 1, },
@@ -34,7 +34,7 @@ return {
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.145, -0.24, 7.985, 1, },
 						},
 						{ 
-							materials = { "mat/formsignal_grau.mtl", },
+							materials = { "mat/formsignal.mtl", },
 							mesh = "msh/fluegel_mitte_lod0.msh",
 							name = "fluegel_mitte_lod0_4",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.21, 0, 5.616, 1, },
@@ -45,26 +45,15 @@ return {
 							name = "stange_2_8m_lod0_5",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.145, -0.12, 5.37, 1, },
 						},
-						{ 
-							materials = { "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/mat/ks_signal_misc.mtl", },
-							mesh = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/msh/ks_kreuz_lod0.msh",
-							name = "Kreuz",
-							transf = { -1, 0, 0, 0, 0, 0.707, -0.707, 0, 0, 0.707, 0.707, 0, 0.14, 0.2, 8.1, 1, },
-						},
 					},
 					name = "RootNode",
-					transf = { -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 4, 0, -0.2, 1, },
+					transf = { -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, -0.2, 1, },
 				},
 				visibleFrom = 0,
 				visibleTo = 300,
 			},
 		},
-		metadata = { 
-			availability = { 
-				yearFrom = 1915,
-				yearTo = 1930,
-			},
-		},
+		metadata = { },
 		version = 2,
 	}
 end

@@ -9,15 +9,20 @@ function data()
         local offset_y = isLeft and 2.15 or -2.15
         local paramYear = params.mw_form_year or 1
         local paramForm = params.mw_form_type or 1
-        local paramHeight = (params.mw_form_height and (params.mw_form_vs_height or params.mw_form_height))
-              or params.mw_form_vs_height
-              or 1
+        local paramHeight
+        if paramForm == 2 then -- Vorsignal nutzt mw_form_vs_height
+            paramHeight = (params.mw_form_vs_height or 1) + 1 -- +1, da defaultIndex = 1 in con.lua ("3m" oder "5m")
+        else -- Hauptsignal / Kombi nutzt mw_form_height
+            paramHeight = (params.mw_form_height or 1) + 1 -- +1, da defaultIndex = 1 in con.lua ("4m".."12m")
+        end
         local paramOptik = params.mw_form_optik or 1
         local paramBooms = params.mw_form_booms or 1
+        local isNegative = params.mw_form_negative == 1 or false
         local poleHeight
         local year
         local type
         local signage
+        local negative = "" -- default empty
         local booms
         local signalType = params.mw_form_waypoint == 1 and "WAYPOINT" or "PATH_SIGNAL"
         if formType == 2 then
@@ -37,9 +42,9 @@ function data()
         if paramForm == 1 then
             type = "_hsig"
         elseif paramForm == 2 then
-            type = "_vsig"
-        elseif paramForm == 3 then
             type = "_hsig_vsig"
+        elseif paramForm == 3 then
+            type = "_vsig"
         end
 
         -- height
@@ -82,6 +87,10 @@ function data()
             end
         end
 
+        if isNegative then
+            negative = "_nf"            
+        end
+
         -- booms
         if paramBooms == 1 then
             booms = ""
@@ -103,7 +112,7 @@ debugPrint("paramOptik: ", paramOptik)
 
 
         -- concatenate model
-        local resultingMesh = year .. type .. poleHeight .. signage .. booms
+        local resultingMesh = year .. type .. poleHeight .. signage .. negative .. booms
 debugPrint(resultingMesh)
         -- BOC only fallback
         local modelPath = resultingMesh .. ".mdl"
