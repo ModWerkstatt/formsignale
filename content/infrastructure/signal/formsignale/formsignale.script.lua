@@ -11,12 +11,12 @@ function data()
         local paramForm = params.mw_form_type or 1
         local paramHeight
         if paramForm == 2 then -- Vorsignal nutzt mw_form_vs_height
-            paramHeight = (params.mw_form_vs_height or 1) + 1 -- +1, da defaultIndex = 1 in con.lua ("3m" oder "5m")
+            paramHeight = params.mw_form_vs_height or 1
         else -- Hauptsignal / Kombi nutzt mw_form_height
-            paramHeight = (params.mw_form_height or 1) + 1 -- +1, da defaultIndex = 1 in con.lua ("4m".."12m")
+            paramHeight = params.mw_form_height or 1
         end
-        local paramOptik = params.mw_form_optik or 1
-        local paramBooms = params.mw_form_booms or 1
+        local paramOptik = params.mw_form_3_optik or params.mw_form_optik or 1
+        local paramBooms = params.mw_form_3_booms or params.mw_form_booms or 1
         local isNegative = params.mw_form_negative == 1 or false
         local poleHeight
         local year
@@ -70,24 +70,44 @@ function data()
 
         -- signage
         if paramForm == 1 then -- Hsig
-            if paramOptik == 1 then
+            if paramOptik == 1 then -- Hp0
                 signage = "_hp0"
-            elseif paramOptik == 2 then
+            elseif paramOptik == 2 then -- Hp1
                 signage = "_hp1"
-            elseif paramOptik == 3 then
-                signage = "_hp2"
+            elseif paramOptik == 3 then -- Hp2 
+                if paramHeight < 3 then
+                    signage = "_hp1"    
+                else
+                    signage = "_hp2"
+                end
+            elseif paramOptik == 4 then
+                if paramHeight < 3then
+                    signage = "_hp1"
+                else
+                    signage = "_hp3"
+                end
+                
+                if paramBooms < 2 then
+                    signage = "_hp1"
+                elseif paramBooms < 3 then
+                    signage = "_hp2"
+                end
             end
         elseif paramForm == 2 then -- Vsig
             if paramOptik == 1 then
                 signage = "_vr0"
             elseif paramOptik == 2 then
                 signage = "_vr1"
-            elseif paramOptik == 3 then
-                signage = "_vr2"
+            elseif paramOptik >= 3 then
+                if paramYear == 1 then
+                    signage = "_vr1"
+                else
+                    signage = "_vr2"
+                end
             end
         end
 
-        if isNegative then
+        if isNegative and paramForm ~= 2 then
             negative = "_nf"            
         end
 

@@ -22,22 +22,46 @@ return {
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, },
 						},
 						{ 
+							animations = { 
+								green = { 
+									params = { 
+										id = "ani/fluegel_oben_auf.ani",
+									},
+									type = "FILE_REF",
+								},
+								red = { 
+									forward = false,
+									params = { 
+										id = "ani/fluegel_oben_zu.ani",
+									},
+									type = "FILE_REF",
+								},
+							},   
 							materials = { "mat/formsignal_grau.mtl", },
 							mesh = "msh/fluegel_oben_lod0.msh",
 							name = "fluegel_oben_lod0_2",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.13, 0, 10.096, 1, },
 						},
 						{ 
+							animations = { 
+								green = { 
+									params = { 
+										id = "ani/stange_1_10m_auf.ani",
+									},
+									type = "FILE_REF",
+								},
+								red = { 
+									forward = false,
+									params = { 
+										id = "ani/stange_1_10m_zu.ani",
+									},
+									type = "FILE_REF",
+								},
+							},
 							materials = { "mat/formsignal.mtl", },
 							mesh = "msh/stange_1_10m_lod0.msh",
 							name = "stange_1_10m_lod0_3",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.145, -0.24, 10, 1, },
-						},
-						{ 
-							materials = { "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/mat/ks_signal_misc.mtl", },
-							mesh = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/msh/ks_kreuz_lod0.msh",
-							name = "Kreuz",
-							transf = { -1, 0, 0, 0, 0, 0.707, -0.707, 0, 0, 0.707, 0.707, 0, 0.14, 0.2, 10.1, 1, },
 						},
 					},
 					name = "RootNode",
@@ -47,12 +71,7 @@ return {
 				visibleTo = 300,
 			},
 		},
-		metadata = { 
-			availability = { 
-				yearFrom = 1915,
-				yearTo = 1930,
-			},
-		},
+		metadata = { },
 		version = 2,
 	}
 end
