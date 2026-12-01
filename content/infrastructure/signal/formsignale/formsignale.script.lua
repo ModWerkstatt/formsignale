@@ -10,13 +10,14 @@ function data()
         local paramYear = params.mw_form_year or 1
         local paramForm = params.mw_form_type or 1
         local paramHeight
-        if paramForm == 2 then -- Vorsignal nutzt mw_form_vs_height
+        if paramForm == 3 then -- Vsig
             paramHeight = params.mw_form_vs_height or 1
-        else -- Hauptsignal / Kombi nutzt mw_form_height
+        else -- Hsig
             paramHeight = params.mw_form_height or 1
         end
-        local paramOptik = params.mw_form_3_optik or params.mw_form_optik or 1
-        local paramBooms = params.mw_form_3_booms or params.mw_form_booms or 1
+        local paramOptik = params.mw_form_optik or 1
+        local paramVsOptik = params.mw_form_vs_optik or 1
+        local paramBooms = params.mw_form_booms or 1
         local isNegative = params.mw_form_negative == 1 or false
         local poleHeight
         local year
@@ -25,10 +26,15 @@ function data()
         local negative = "" -- default empty
         local booms
         local signalType = params.mw_form_waypoint == 1 and "WAYPOINT" or "PATH_SIGNAL"
-        if formType == 2 then
+        if paramForm == 3 then
             signalType = "WAYPOINT"
         end
-       
+debugPrint("paramYear: ", paramYear)
+debugPrint("paramForm: ", paramForm)
+debugPrint("paramHeight: ", paramHeight)
+debugPrint("paramBooms: ", paramBooms)
+debugPrint("paramOptik: ", paramOptik)
+debugPrint("isNegative: ", isNegative)
         -- year
         if paramYear == 1 then
             year = "1915"
@@ -60,7 +66,9 @@ function data()
             elseif paramHeight == 5 then
                 poleHeight = "_12m"    
             end
-        elseif paramForm == 2 then -- Vsig
+        elseif paramForm == 2 then -- Hsig+Vsig
+            poleHeight = "_12m" -- dummy
+        elseif paramForm == 3 then -- Vsig
             if paramHeight == 1 then
                 poleHeight = "_3m"
             elseif paramHeight == 2 then
@@ -81,19 +89,19 @@ function data()
                     signage = "_hp2"
                 end
             elseif paramOptik == 4 then
-                if paramHeight < 3then
+                if paramHeight < 3 then
                     signage = "_hp1"
                 else
                     signage = "_hp3"
                 end
-                
+
                 if paramBooms < 2 then
                     signage = "_hp1"
                 elseif paramBooms < 3 then
                     signage = "_hp2"
                 end
             end
-        elseif paramForm == 2 then -- Vsig
+        elseif paramForm == 2 then -- Hsig+Vsig
             if paramOptik == 1 then
                 signage = "_vr0"
             elseif paramOptik == 2 then
@@ -105,27 +113,37 @@ function data()
                     signage = "_vr2"
                 end
             end
+        elseif paramForm == 3 then -- Vsig
+            if paramVsOptik == 1 then
+                signage = "_vr0"
+            elseif paramVsOptik == 2 then
+                signage = "_vr1"
+            elseif paramVsOptik >= 3 then
+                if paramYear == 1 then
+                    signage = "_vr1"
+                else
+                    signage = "_vr2"
+                end
+            end
         end
 
-        if isNegative and paramForm ~= 2 then
+        if isNegative and paramForm ~= 3 then
             negative = "_nf"            
         end
 
         -- booms
-        if paramBooms == 1 then
-            booms = ""
-        elseif paramBooms == 2 then
+        if paramBooms == 2 and paramForm ~= 3 then
             booms = "_2fl"
-        elseif paramBooms == 3 then
+        elseif paramBooms == 3 and paramForm ~= 3 then
             booms = "_3fl"
             if paramHeight < 3 then -- for 4 or 6m we only have two booms
                 booms = "_2fl"
             end
+        else
+            booms = ""
         end
 
         -- specials and exceptions
-debugPrint("paramBooms: ", paramBooms)
-debugPrint("paramOptik: ", paramOptik)
         if paramBooms == 1 and paramOptik == 3 then -- 1 boom but Hp2 - reset to Hp1
             signage = "_hp1"
         end
@@ -135,22 +153,10 @@ debugPrint("paramOptik: ", paramOptik)
         local resultingMesh = year .. type .. poleHeight .. signage .. negative .. booms
 debugPrint(resultingMesh)
         -- BOC only fallback
-        local modelPath = resultingMesh .. ".mdl"
-        local resolvedId = resolve(modelPath)
-
-        -- Prüfen, ob das Modell im Repository existiert (je nach Setup über api.res.modelRep.find oder gültige ID)
-        local modelExists = false
-        if api and api.res and api.res.modelRep then
-            -- find() gibt den Index zurück, oder -1 wenn nicht vorhanden
-            modelExists = (api.res.modelRep.find(resolvedId) ~= -1)
-        else
-            modelExists = (resolvedId ~= nil and resolvedId ~= "" and resolvedId ~= -1)
-        end
-
-        if not modelExists then
-            print("WARNUNG: Modell nicht gefunden: " .. tostring(resolvedId))
-            -- Optional: Auf ein garantiert vorhandenes Platzhalter-/Fallback-Modell ausweichen
-            resolvedId = resolve("::/placeholders/missing_signal.mdl")
+        local modelPath = resultingMesh .. ".mdl"   -- ggf. mit Ordner-Präfix, wie es vorher war
+        local resolvedId = modelPath
+        if api and api.res and api.res.modelRep and api.res.modelRep.find(modelPath) == -1 then
+            print("WARNUNG: Modell nicht gefunden: " .. modelPath)
         end
         -- EOC only fallback
 

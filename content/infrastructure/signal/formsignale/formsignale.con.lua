@@ -76,8 +76,8 @@ function data()
 				tooltip = _("tooltip_type"),
 				uiType = "Button",
 				displayMode = "Horizontal",
-				yearFrom = 1930,
-				yearTo = 1948,
+				yearFrom = 1915,
+				yearTo = 1930,
 				postConstructionModifiable = true,
 			},
 			{
@@ -160,10 +160,10 @@ function data()
 				displayMode = "Horizontal",
 				postConstructionModifiable = true,
 				checkEnabledScript = {
-					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/smaller_than.script@checkEnabledFn",
+					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/greater_than.script@checkEnabledFn",
 					params = {
 						key = "mw_form_year",
-						threshold = 3,
+						threshold = 1,
 					},
 				},
 			},
@@ -194,7 +194,7 @@ function data()
 				displayMode = "Horizontal",
 				postConstructionModifiable = true,
 				checkEnabledScript = {
-					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/smaller_than.script@checkEnabledFn",
+					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/greater_than.script@checkEnabledFn",
 					params = {
 						key = "mw_form_type",
 						threshold = 3,
