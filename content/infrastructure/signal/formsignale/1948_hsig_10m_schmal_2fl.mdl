@@ -28,7 +28,7 @@ return {
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.4, 0, 2.7, 1, },
 						},
 						{ 
-							materials = { "mat/licht.mtl", },
+							materials = { "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/mat/licht.mtl", },
 							mesh = "msh/licht_rot_lod0.msh",
 							name = "licht_rot",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.115, -0.075, 2.21, 1, },

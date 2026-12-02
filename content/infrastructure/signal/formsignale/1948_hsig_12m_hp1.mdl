@@ -28,27 +28,6 @@ return {
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.17, 0, 2.5, 1, },
 						},
 						{ 
-							animations = { 
-								green = { 
-									params = { 
-										id = "ani/licht_gelb.ani",
-									},
-									type = "FILE_REF",
-								},
-								red = { 
-									forward = false,
-									params = { 
-										id = "ani/licht_gelb.ani",
-									},
-									type = "FILE_REF",
-								},
-							},
-							materials = { "mat/licht.mtl", },
-							mesh = "msh/licht_rot_lod0.msh",
-							name = "licht_rot",
-							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.035, -0.045, 3.91, 1, },
-						},
-						{ 
 							materials = { "mat/formsignal.mtl", },
 							mesh = "msh/e_laterne_lod0.msh",
 							name = "laterne",
@@ -125,21 +104,42 @@ return {
 						},
 						{ 
 							animations = { 
-								green = { 
+								green = {
 									params = { 
-										id = "ani/licht_gruen.ani",
+										id = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/ani/licht.ani",
 									},
 									type = "FILE_REF",
 								},
 								red = { 
 									forward = false,
 									params = { 
-										id = "ani/licht_gruen.ani",
+										id = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/ani/licht.ani",
 									},
 									type = "FILE_REF",
 								},
 							},
-							materials = { "mat/licht.mtl", },
+							materials = { "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/mat/licht.mtl", },
+							mesh = "msh/licht_rot_lod0.msh",
+							name = "licht_rot",
+							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.035, -0.045, 3.91, 1, },
+						},
+						{ 
+							animations = { 
+								green = { 
+									forward = false,
+									params = { 
+										id = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/ani/licht.ani",
+									},
+									type = "FILE_REF",
+								},
+								red = {
+									params = { 
+										id = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/ani/licht.ani",
+									},
+									type = "FILE_REF",
+								},
+							},
+							materials = { "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/mat/licht.mtl", },
 							mesh = "msh/licht_gruen_lod0.msh",
 							name = "licht_gruen",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.035, -0.045, 3.91, 1, },

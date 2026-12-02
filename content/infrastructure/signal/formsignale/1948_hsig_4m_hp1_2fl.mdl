@@ -28,27 +28,6 @@ return {
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.18, 0, 1.35, 1, },
 						},
 						{ 
-							animations = { 
-								green = { 
-									params = { 
-										id = "ani/licht_gelb.ani",
-									},
-									type = "FILE_REF",
-								},
-								red = { 
-									forward = false,
-									params = { 
-										id = "ani/licht_gelb.ani",
-									},
-									type = "FILE_REF",
-								},
-							},
-							materials = { "mat/licht.mtl", },
-							mesh = "msh/licht_rot_lod0.msh",
-							name = "licht_rot",
-							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.035, -0.045, -4.09, 1, },
-						},
-						{ 
 							materials = { "mat/formsignal.mtl", },
 							mesh = "msh/e_laterne_lod0.msh",
 							name = "laterne",
@@ -124,27 +103,6 @@ return {
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.085, 0.13, 3.5, 1, },
 						},
 						{ 
-							animations = { 
-								green = { 
-									params = { 
-										id = "ani/licht_gruen.ani",
-									},
-									type = "FILE_REF",
-								},
-								red = { 
-									forward = false,
-									params = { 
-										id = "ani/licht_gruen.ani",
-									},
-									type = "FILE_REF",
-								},
-							},
-							materials = { "mat/licht.mtl", },
-							mesh = "msh/licht_gruen_lod0.msh",
-							name = "licht_gruen",
-							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.035, -0.045, -4.09, 1, },
-						},
-						{ 
 							materials = { "mat/formsignal_weg.mtl", },
 							mesh = "msh/fluegel_mitte_kurz_lod0.msh",
 							name = "fluegel_mitte_kurz",
@@ -174,6 +132,48 @@ return {
 							name = "laternenhalter_unten",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.01, 0, -5.6, 1, },
 						},
+						{ 
+							animations = { 
+								green = { 
+									params = { 
+										id = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/ani/licht.ani",
+									},
+									type = "FILE_REF",
+								},
+								red = {
+									forward = false,
+									params = { 
+										id = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/ani/licht.ani",
+									},
+									type = "FILE_REF",
+								},
+							},
+							materials = { "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/mat/licht.mtl", },
+							mesh = "msh/licht_rot_lod0.msh",
+							name = "licht_rot",
+							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.035, -0.045, -4.09, 1, },
+						},
+						{ 
+							animations = { 
+								green = { 
+									forward = false,
+									params = { 
+										id = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/ani/licht.ani",
+									},
+									type = "FILE_REF",
+								},
+								red = {
+									params = { 
+										id = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/ani/licht.ani",
+									},
+									type = "FILE_REF",
+								},
+							},
+							materials = { "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/mat/licht.mtl", },
+							mesh = "msh/licht_gruen_lod0.msh",
+							name = "licht_gruen",
+							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.035, -0.045, -4.09, 1, },
+						},
 					},
 					name = "RootNode",
 					transf = { -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, },
@@ -182,11 +182,7 @@ return {
 				visibleTo = 300,
 			},
 		},
-		metadata = { 
-			extent = { 
-				bbMax = { 0.806963, 0.997221, 4.69907, },
-				bbMin = { -0.223651, -0.395602, -2.3071, },
-			},
+		metadata = {
 			lightSourceList = { 
 				lights = {
 					{ 
