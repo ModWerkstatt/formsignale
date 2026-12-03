@@ -64,14 +64,14 @@ return {
 							animations = { 
 								green = { 
 									params = { 
-										id = "ani/stange_1_4m_auf.ani",
+										id = "ani/stange_1_8m_auf.ani",
 									},
 									type = "FILE_REF",
 								},
 								red = { 
 									forward = false,
 									params = { 
-										id = "ani/stange_1_4m_zu.ani",
+										id = "ani/stange_1_8m_zu.ani",
 									},
 									type = "FILE_REF",
 								},

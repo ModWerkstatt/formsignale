@@ -47,15 +47,15 @@ return {
 						},
 						{ 
 							materials = { "mat/formsignal_vsig_grau.mtl", "mat/formsignal_vsig_glas.mtl", },
-							mesh = "msh/scheibe_rechts_gelb_vsig_lod0.msh",
-							name = "scheibe_rechts_gelb_",
-							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -0.011, 2, 1, },
+							mesh = "msh/scheibe_rechts_rg_vsig_lod0.msh",
+							name = "scheibe_rechts_gelb",
+							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.109, -0.011, 4.479, 1, },
 						},
 						{ 
 							materials = { "mat/formsignal_vsig_grau.mtl", "mat/formsignal_vsig_glas.mtl", },
-							mesh = "msh/scheibe_links_gelb_vsig_lod0.msh",
+							mesh = "msh/scheibe_links_rg_vsig_lod0.msh",
 							name = "scheibe_links_gelb",
-							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -0.011, 2, 1, },
+							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.109, -0.011, 3.943, 1, },
 						},
 						{ 
 							materials = { "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/mat/signaltafel.mtl", },
