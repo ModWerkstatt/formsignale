@@ -23,7 +23,7 @@ return {
 						},
 						{ 
 							materials = { "mat/formsignal.mtl", },
-							mesh = "msh/mastschild_6m_hp2_lod0.msh",
+							mesh = "msh/mastschild_6m_lod0.msh",
 							name = "mastschild",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.17, 0, 1.35, 1, },
 						},
