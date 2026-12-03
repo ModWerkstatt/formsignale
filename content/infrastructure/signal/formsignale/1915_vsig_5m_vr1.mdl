@@ -18,7 +18,7 @@ return {
 						{ 
 							materials = { "mat/formsignal_vsig_grau.mtl", },
 							mesh = "msh/vorsignal_5m_lod0.msh",
-							name = "vorsignal_5m_lod0_1",
+							name = "mast",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, },
 						},
 						{ 
@@ -39,7 +39,7 @@ return {
 							},
 							materials = { "mat/formsignal_vsig_grau.mtl", },
 							mesh = "msh/signalscheibe_vsig_lod0.msh",
-							name = "signalscheibe_vsig_lod0_2",
+							name = "signalscheibe_vsig",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.0698, 0, 5.257, 1, },
 						},
 						{ 
@@ -60,7 +60,7 @@ return {
 							},
 							materials = { "mat/formsignal_vsig_grau.mtl", },
 							mesh = "msh/stange_5m_vsig_lod0.msh",
-							name = "stange_5m_vsig_lod0_3",
+							name = "stange_5m_vsig",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.0151, 0.112, 5.256, 1, },
 						},
 						{ 
@@ -81,7 +81,7 @@ return {
 							},
 							materials = { "mat/formsignal_vsig_grau.mtl", },
 							mesh = "msh/stange_2_vsig_lod0.msh",
-							name = "stange_2_vsig_lod0_4",
+							name = "stange_2_vsig",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.0527, -0.189, 5.164, 1, },
 						},
 						{ 
@@ -102,7 +102,7 @@ return {
 							},
 							materials = { "mat/formsignal_vsig_grau.mtl", },
 							mesh = "msh/hebel_vsig_lod0.msh",
-							name = "hebel_vsig_lod0_5",
+							name = "hebel_vsig",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.236, -0.087, 0.098, 1, },
 						},
 						{ 
@@ -123,7 +123,7 @@ return {
 							},
 							materials = { "mat/formsignal_vsig_grau.mtl", "mat/formsignal_vsig_glas.mtl", },
 							mesh = "msh/scheibe_rechts_rg_vsig_lod0.msh",
-							name = "scheibe_rechts_rg_vsig_lod0_8",
+							name = "scheibe_rechts_rg_vsig",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.109, -0.011, 4.479, 1, },
 						},
 						{ 
@@ -144,7 +144,7 @@ return {
 							},
 							materials = { "mat/formsignal_vsig_grau.mtl", "mat/formsignal_vsig_glas.mtl", },
 							mesh = "msh/scheibe_links_rg_vsig_lod0.msh",
-							name = "scheibe_links_rg_vsig_lod0_11",
+							name = "scheibe_links_rg_vsig",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.109, -0.011, 3.943, 1, },
 						},
 						{ 

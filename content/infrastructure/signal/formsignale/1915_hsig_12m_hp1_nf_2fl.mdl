@@ -18,8 +18,20 @@ return {
 						{ 
 							materials = { "mat/formsignal_weg.mtl", },
 							mesh = "msh/mast_12m_lod0.msh",
-							name = "mast_12m_lod0_1",
+							name = "mast",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, },
+						},
+						{ 
+							materials = { "mat/formsignal_grau.mtl", },
+							mesh = "msh/laterne_lod0.msh",
+							name = "laterne",
+							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.035, -0.045, 8.405, 1, },
+						},
+						{ 
+							materials = { "mat/formsignal_grau.mtl", },
+							mesh = "msh/laternenhalter_lod0.msh",
+							name = "laternenhalter",
+							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 4, 1, },
 						},
 						{ 
 							animations = { 
@@ -39,7 +51,7 @@ return {
 							},
 							materials = { "mat/formsignal_grau.mtl", },
 							mesh = "msh/fluegel_oben_lod0.msh",
-							name = "fluegel_oben_lod0_2",
+							name = "fluegel_oben",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.13, 0, 12.096, 1, },
 						},
 						{ 
@@ -58,22 +70,103 @@ return {
 									type = "FILE_REF",
 								},
 							},
-							materials = { "mat/formsignal.mtl", },
+							materials = { "mat/formsignal_grau.mtl", },
 							mesh = "msh/stange_1_12m_lod0.msh",
-							name = "stange_1_12m_lod0_3",
+							name = "stange",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.145, -0.24, 12, 1, },
+						},
+						{ 
+							animations = { 
+								green = { 
+									params = { 
+										id = "ani/scheibe_auf.ani",
+									},
+									type = "FILE_REF",
+								},
+								red = { 
+									forward = false,
+									params = { 
+										id = "ani/scheibe_zu.ani",
+									},
+									type = "FILE_REF",
+								},
+							},
+							materials = { "mat/formsignal_grau.mtl", "mat/formsignal_glas.mtl", },
+							mesh = "msh/scheibe_oben_lod0.msh",
+							name = "scheibe_oben",
+							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.085, 0.13, 11.5, 1, },
 						},
 						{ 
 							materials = { "mat/formsignal_grau.mtl", },
 							mesh = "msh/fluegel_mitte_lod0.msh",
-							name = "fluegel_mitte_lod0_4",
+							name = "fluegel_mitte",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.21, 0, 9.616, 1, },
 						},
 						{ 
-							materials = { "mat/formsignal.mtl", },
+							materials = { "mat/formsignal_grau.mtl", },
 							mesh = "msh/stange_2_12m_lod0.msh",
-							name = "stange_2_12m_lod0_5",
+							name = "stange_unten",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.14, -0.24, 9.5, 1, },
+						},
+						{ 
+							materials = { "mat/formsignal_grau.mtl", "mat/formsignal_glas_scheibe.mtl", },
+							mesh = "msh/scheibe_gruen_lod0.msh",
+							name = "scheibe_gruen_unten",
+							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.095, 0.13, 9, 1, },
+						},
+						{ 
+							materials = { "mat/formsignal_grau.mtl", },
+							mesh = "msh/laterne_lod0.msh",
+							name = "laterne_unten",
+							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.035, -0.045, 5.905, 1, },
+						},
+						{ 
+							materials = { "mat/formsignal_grau.mtl", },
+							mesh = "msh/laternenhalter_lod0.msh",
+							name = "laternenhalter_unten",
+							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.01, 0, 1.5, 1, },
+						},
+						{ 
+							animations = { 
+								green = { 
+									params = { 
+										id = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/ani/licht.ani",
+									},
+									type = "FILE_REF",
+								},
+								red = {
+									forward = false,
+									params = { 
+										id = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/ani/licht.ani",
+									},
+									type = "FILE_REF",
+								},
+							}, 
+							materials = { "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/mat/light_night.mtl", },
+							mesh = "msh/licht_rot_lod0.msh",
+							name = "licht_rot",
+							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.035, -0.045, 3.91, 1, },
+						},
+						{ 
+							animations = { 
+								green = { 
+									forward = false,
+									params = { 
+										id = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/ani/licht.ani",
+									},
+									type = "FILE_REF",
+								},
+								red = {
+									params = { 
+										id = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/ani/licht.ani",
+									},
+									type = "FILE_REF",
+								},
+							},
+							materials = { "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/mat/light_night.mtl", },
+							mesh = "msh/licht_gruen_lod0.msh",
+							name = "licht_gruen",
+							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.035, -0.045, 3.91, 1, },
 						},
 					},
 					name = "RootNode",
@@ -83,37 +176,48 @@ return {
 				visibleTo = 300,
 			},
 		},
-		metadata = { 
-			availability = { 
-				yearFrom = 1915,
-				yearTo = 1930,
-			},
-			category = { 
-				categories = { "Formsignal Einheitsbauform Weg 12m", },
-			},
-			cost = { 
-				price = 3000,
-			},
-			description = { 
-				description = _("Formsignal der Einheitsbauform fr Wegesinaliesierung mit Negativ Flgel ohne mastblende und Rangiersignal. masthhe 12m. Aufgestellt als Esig, Bksig und Asig zwischen 1915 und 1930."),
-				name = _("Formsig weg 12m Hp0/Hp1, 2 flgel"),
-			},
-			formSignale = { 
-				bstg = false,
-				exot = false,
-				ra11 = false,
-				schmal = false,
-				sh1 = false,
-				side = "right",
-				signalPole = "false",
-				vkb = false,
-				waypoint = false,
-				weg = true,
-				zs1 = false,
-				zs3Zs3v = false,
-			},
-			signal = { 
-				type = "PATH_SIGNAL",
+		metadata = {
+			lightSourceList = { 
+				lights = {
+					{ 
+						angleMax = 10,
+						angleMin = 5,
+						color = { 0, 0.47, 0, },
+						fadeOutStart = 700,
+						fromTime = -1,
+						invertMask = false,
+						lightId = "",
+						mask = 2,
+						meshId = "licht_gruen",
+						mode = "LIGHT",
+						radius = 4,
+						strength = 3,
+						toTime = -1,
+						transf = { 0.985, 0, -0.174, 0, 0, 1, 0, 0, -0.174, 0, 0.985, 0, 0, 0.42, 7.775, 1, },
+						type = "SPOT",
+						visibleFrom = -1,
+						visibleTo = 800,
+					},
+					{ 
+						angleMax = 10,
+						angleMin = 5,
+						color = { 1.71, 0, 0, },
+						fadeOutStart = 700,
+						fromTime = -1,
+						invertMask = false,
+						lightId = "",
+						mask = 2,
+						meshId = "licht_rot",
+						mode = "LIGHT",
+						radius = 4,
+						strength = 3,
+						toTime = -1,
+						transf = { 0.985, 0, -0.174, 0, 0, 1, 0, 0, -0.174, 0, 0.985, 0, 0, 0.41, 7.775, 1, },
+						type = "SPOT",
+						visibleFrom = -1,
+						visibleTo = 800,
+					},
+				},
 			},
 		},
 		version = 2,

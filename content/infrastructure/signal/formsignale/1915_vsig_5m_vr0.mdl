@@ -22,7 +22,7 @@ return {
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, },
 						},
 						{ 
-							materials = { "mat/formsignal_vsig_grau.mtlformsignal_vsig_grau.mtl", },
+							materials = { "mat/formsignal_vsig_grau.mtl", },
 							mesh = "msh/signalscheibe_vsig_lod0.msh",
 							name = "signalscheibe_vsig_lod0_2",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.0698, 0, 5.257, 1, },

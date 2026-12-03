@@ -18,8 +18,20 @@ return {
 						{ 
 							materials = { "mat/formsignal_weg.mtl", },
 							mesh = "msh/mast_12m_lod0.msh",
-							name = "mast_12m_lod0_1",
+							name = "mast",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, },
+						},
+						{ 
+							materials = { "mat/formsignal.mtl", },
+							mesh = "msh/laterne_lod0.msh",
+							name = "laterne",
+							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.035, -0.045, 8.405, 1, },
+						},
+						{ 
+							materials = { "mat/formsignal.mtl", },
+							mesh = "msh/laternenhalter_lod0.msh",
+							name = "laternenhalter",
+							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 4, 1, },
 						},
 						{ 
 							animations = { 
@@ -36,10 +48,10 @@ return {
 									},
 									type = "FILE_REF",
 								},
-							},
+							}, 
 							materials = { "mat/formsignal.mtl", },
 							mesh = "msh/fluegel_oben_lod0.msh",
-							name = "fluegel_oben_lod0_2",
+							name = "fluegel_oben",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.13, 0, 12.096, 1, },
 						},
 						{ 
@@ -57,11 +69,86 @@ return {
 									},
 									type = "FILE_REF",
 								},
-							},
+							}, 
 							materials = { "mat/formsignal.mtl", },
 							mesh = "msh/stange_1_12m_lod0.msh",
-							name = "stange_1_12m_lod0_3",
+							name = "stange",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.145, -0.24, 12, 1, },
+						},
+						{ 
+							materials = { "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/mat/signaltafel.mtl", },
+							mesh = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/msh/pfosten_kurz_lod0.msh",
+							name = "mast",
+							transf = { -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.6, 0, 0.1, 1, },
+						},
+						{ 
+							materials = { "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/mat/mast_strecke.mtl", },
+							mesh = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/msh/vs_schild_lod0.msh",
+							name = "vs_schild_lod0_2",
+							transf = { -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.69, 0, 0.7, 1, },
+						},
+						{  
+							animations = { 
+								green = { 
+									params = { 
+										id = "ani/scheibe_auf.ani",
+									},
+									type = "FILE_REF",
+								},
+								red = { 
+									forward = false,
+									params = { 
+										id = "ani/scheibe_zu.ani",
+									},
+									type = "FILE_REF",
+								},
+							},
+							materials = { "mat/formsignal.mtl", "mat/formsignal_glas.mtl", },
+							mesh = "msh/scheibe_oben_lod0.msh",
+							name = "scheibe_oben",
+							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.085, 0.13, 11.5, 1, },
+						},
+						{ 
+							animations = { 
+								green = { 
+									params = { 
+										id = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/ani/licht.ani",
+									},
+									type = "FILE_REF",
+								},
+								red = { 
+									forward = false,
+									params = { 
+										id = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/ani/licht.ani",
+									},
+									type = "FILE_REF",
+								},
+							}, 
+							materials = { "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/mat/light_night.mtl", },
+							mesh = "msh/licht_rot_lod0.msh",
+							name = "licht_rot",
+							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.035, -0.045, 3.9, 1, },
+						},
+						{ 
+							animations = { 
+								green = { 
+									forward = false,
+									params = { 
+										id = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/ani/licht.ani",
+									},
+									type = "FILE_REF",
+								},
+								red = {
+									params = { 
+										id = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/ani/licht.ani",
+									},
+									type = "FILE_REF",
+								},
+							},
+							materials = { "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/mat/light_night.mtl", },
+							mesh = "msh/licht_gruen_lod0.msh",
+							name = "licht_gruen",
+							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.035, -0.045, 3.9, 1, },
 						},
 					},
 					name = "RootNode",

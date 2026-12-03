@@ -21,6 +21,18 @@ return {
 							name = "mast_6m_lod0_1",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, },
 						},
+						{ 
+							materials = { "mat/formsignal_grau.mtl", },
+							mesh = "msh/laterne_lod0.msh",
+							name = "laterne",
+							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.035, -0.045, 2.405, 1, },
+						},
+						{ 
+							materials = { "mat/formsignal_grau.mtl", },
+							mesh = "msh/laternenhalter_lod0.msh",
+							name = "laternenhalter",
+							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, -2, 1, },
+						},
 						{
 							materials = { "mat/formsignal_grau.mtl", },
 							mesh = "msh/fluegel_oben_lod0.msh",
@@ -28,10 +40,22 @@ return {
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.13, 0, 6.096, 1, },
 						},
 						{ 
-							materials = { "mat/formsignal.mtl", },
+							materials = { "mat/formsignal_grau.mtl", },
 							mesh = "msh/stange_1_6m_lod0.msh",
 							name = "stange_1_6m_lod0_3",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.145, -0.24, 5.985, 1, },
+						},
+						{
+							materials = { "mat/formsignal_grau.mtl", "mat/formsignal_glas.mtl", },
+							mesh = "msh/scheibe_oben_lod0.msh",
+							name = "scheibe_oben",
+							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.085, 0.13, 5.5, 1, },
+						},
+						{
+							materials = { "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/mat/light_night.mtl", },
+							mesh = "msh/licht_rot_lod0.msh",
+							name = "licht_rot",
+							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.035, -0.045, -2.09, 1, },
 						},
 					},
 					name = "RootNode",
@@ -41,7 +65,31 @@ return {
 				visibleTo = 300,
 			},
 		},
-		metadata = { },
+		metadata = {
+			lightSourceList = { 
+				lights = {
+					{ 
+						angleMax = 10,
+						angleMin = 5,
+						color = { 1.71, 0, 0, },
+						fadeOutStart = 700,
+						fromTime = -1,
+						invertMask = false,
+						lightId = "",
+						mask = 2,
+						meshId = "licht_rot",
+						mode = "LIGHT",
+						radius = 4,
+						strength = 3,
+						toTime = -1,
+						transf = { 0.985, 0, -0.174, 0, 0, 1, 0, 0, -0.174, 0, 0.985, 0, 0, 0.41, 7.775, 1, },
+						type = "SPOT",
+						visibleFrom = -1,
+						visibleTo = 800,
+					},
+				},
+			},
+		},
 		version = 2,
 	}
 end
