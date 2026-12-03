@@ -103,18 +103,63 @@ return {
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.085, 0.13, 11.5, 1, },
 						},
 						{ 
+							animations = { 
+								green = { 
+									params = { 
+										id = "ani/fluegel_unten_auf.ani",
+									},
+									type = "FILE_REF",
+								},
+								red = { 
+									forward = false,
+									params = { 
+										id = "ani/fluegel_unten_zu.ani",
+									},
+									type = "FILE_REF",
+								},
+							}, 
 							materials = { "mat/formsignal_grau.mtl", },
 							mesh = "msh/fluegel_mitte_lod0.msh",
 							name = "fluegel_mitte",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.21, 0, 9.616, 1, },
 						},
-						{ 
+						{  
+							animations = { 
+								green = { 
+									params = { 
+										id = "ani/stange_2_12m_auf.ani",
+									},
+									type = "FILE_REF",
+								},
+								red = { 
+									forward = false,
+									params = { 
+										id = "ani/stange_2_12m_zu.ani",
+									},
+									type = "FILE_REF",
+								},
+							},
 							materials = { "mat/formsignal_grau.mtl", },
 							mesh = "msh/stange_2_12m_lod0.msh",
 							name = "stange_unten",
 							transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.14, -0.24, 9.5, 1, },
 						},
 						{ 
+							animations = { 
+								green = { 
+									params = { 
+										id = "ani/scheibe_auf.ani",
+									},
+									type = "FILE_REF",
+								},
+								red = { 
+									forward = false,
+									params = { 
+										id = "ani/scheibe_zu.ani",
+									},
+									type = "FILE_REF",
+								},
+							}, 
 							materials = { "mat/formsignal_grau.mtl", "mat/formsignal_glas_scheibe.mtl", },
 							mesh = "msh/scheibe_gruen_lod0.msh",
 							name = "scheibe_gruen_unten",
