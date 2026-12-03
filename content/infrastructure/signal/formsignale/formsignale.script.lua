@@ -1,5 +1,17 @@
 function data()
 
+    local function pickParam(params, keyA, keyB, fallback)
+        if type(params) == "table" then
+            if params[keyA] ~= nil then
+                return params[keyA]
+            end
+            if params[keyB] ~= nil then
+                return params[keyB]
+            end
+        end
+        return fallback
+    end
+
 	return {
 		updateFn = function(captureParams, params)
 
@@ -15,9 +27,14 @@ function data()
         else -- Hsig
             paramHeight = params.mw_form_height or 1
         end
-        local paramOptik = params.mw_form_optik or 1
+        local paramOptik = (paramYear == 1)
+            and pickParam(params, "mw_form_optik_3", "mw_form_optik_2", 1)
+            or pickParam(params, "mw_form_optik_2", "mw_form_optik_3", 1)
+
+        local paramBooms = (paramYear == 1)
+            and pickParam(params, "mw_form_booms_3", "mw_form_booms_2", 1)
+            or pickParam(params, "mw_form_booms_2", "mw_form_booms_3", 1)
         local paramVsOptik = params.mw_form_vs_optik or 1
-        local paramBooms = params.mw_form_booms or 1
         local isNegative = params.mw_form_negative == 1 or false
         local poleHeight
         local year

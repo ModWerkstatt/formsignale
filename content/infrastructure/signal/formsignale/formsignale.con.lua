@@ -56,8 +56,8 @@ function data()
 		},
 		order = 1,
 		params = {
-			{
-				key = "mw_form_year",
+			--[[{
+				key = "mw_form_year_1915",
 				name = _("Jahr"),
 				values = { "1915", },
 				defaultIndex = 1,
@@ -69,17 +69,17 @@ function data()
 				postConstructionModifiable = true,
 			},
 			{
-				key = "mw_form_year",
+				key = "mw_form_year_1930",
 				name = _("Jahr"),
 				values = { "1915", "1930", },
 				defaultIndex = 2,
 				tooltip = _("tooltip_type"),
 				uiType = "Button",
 				displayMode = "Horizontal",
-				yearFrom = 1915,
-				yearTo = 1930,
+				yearFrom = 1930,
+				yearTo = 1948,
 				postConstructionModifiable = true,
-			},
+			}, ]]
 			{
 				key = "mw_form_year",
 				name = _("Jahr"),
@@ -88,8 +88,8 @@ function data()
 				tooltip = _("tooltip_type"),
 				uiType = "Button",
 				displayMode = "Horizontal",
-				yearFrom = 1948,
-				yearTo = 2000,
+				--yearFrom = 1948,
+				--yearTo = 2000,
 				postConstructionModifiable = true,
 			},
 			{
@@ -134,7 +134,7 @@ function data()
 				},
 			},
 			{
-				key = "mw_form_booms",
+				key = "mw_form_booms_3",
 				name = _("BoomTypeHs"),
 				values = { _("1 Flügel"), _("2 Flügel"), _("3 Flügel"), },
 				defaultIndex = 1,
@@ -151,7 +151,7 @@ function data()
 				},
 			},
 			{
-				key = "mw_form_booms",
+				key = "mw_form_booms_2",
 				name = _("BoomTypeHs"),
 				values = { _("1 Flügel"), _("2 Flügel"), },
 				defaultIndex = 1,
@@ -168,7 +168,7 @@ function data()
 				},
 			},
 			{
-				key = "mw_form_optik",
+				key = "mw_form_optik_3",
 				name = _("OptikType2"),
 				values = { _("Hp0"), _("Hp1"), _("Hp2"), _("Hp3"), },
 				defaultIndex = 2,
@@ -185,7 +185,7 @@ function data()
 				},
 			},
 			{
-				key = "mw_form_optik",
+				key = "mw_form_optik_2",
 				name = _("OptikType2"),
 				values = { _("Hp0"), _("Hp1"), _("Hp2"), },
 				defaultIndex = 2,
@@ -196,8 +196,8 @@ function data()
 				checkEnabledScript = {
 					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/greater_than.script@checkEnabledFn",
 					params = {
-						key = "mw_form_type",
-						threshold = 3,
+						key = "mw_form_year",
+						threshold = 1,
 					},
 				},
 			},
@@ -226,6 +226,13 @@ function data()
 				tooltip = _("tooltip_negative"),
 				uiType = "Button",
 				displayMode = "Horizontal",
+				checkEnabledScript = {
+					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/smaller_than.script@checkEnabledFn",
+					params = {
+						key = "mw_form_year",
+						threshold = 3,
+					},
+				},
 			},
 			{
 				key = "mw_form_trackpos",
