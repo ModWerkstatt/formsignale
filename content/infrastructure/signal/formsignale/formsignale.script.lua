@@ -48,6 +48,7 @@ function data()
         if paramForm == 3 then
             signalType = "WAYPOINT"
         end
+´
 
         -- year
         if paramYear == 1 then
@@ -147,7 +148,10 @@ function data()
         end
 
         -- booms
-        if paramBooms == 2 and paramForm ~= 3 then
+        if paramForm == 3 then
+            -- Vorsignal: Ausleger folgen der Vr-Optik, keine Höhenbeschränkung
+            booms = (signage == "_vr2") and "_2fl" or ""
+        elseif paramBooms == 2 then
             booms = "_2fl"
         elseif paramBooms == 3 and paramForm ~= 3 then
             booms = "_3fl"
@@ -173,28 +177,24 @@ function data()
         end
 
         -- specials and exceptions
-        if paramBooms == 1 and paramOptik == 3 then -- 1 boom but Hp2 - reset to Hp1
-            signage = "_hp1"
+        if paramBooms == 1 and paramOptik == 3 then -- 1 boom but signage with two booms asked, reset to one boom
+            if paramForm == 1 then
+                signage = "_hp1" -- Hp2 - reset to Hp1
+            else 
+                signage = "_vr1" -- Vr2 - reset to Vr1
+            end
         end
 
 
         -- concatenate model
         local resultingMesh = year .. type .. poleHeight .. signage .. negative .. booms
 
-        -- BOC only fallback
-        local modelPath = resultingMesh .. ".mdl"   -- ggf. mit Ordner-Präfix, wie es vorher war
-        local resolvedId = modelPath
-        if api and api.res and api.res.modelRep and api.res.modelRep.find(modelPath) == -1 then
-            print("WARNUNG: Modell nicht gefunden: " .. modelPath)
-        end
-        -- EOC only fallback
-
 		-- build it
 		local edgeModels = {}
         table.insert(edgeModels, {
             edgeOffset = -offset_x,
             model = {
-               id = resolvedId,
+               id = resolve(resultingMesh .. ".mdl"),
             	transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, offset_y, 0, 1 }
             }
         })
