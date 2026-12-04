@@ -30,10 +30,10 @@ function data()
         end
 
         local paramVsOptik
-        if paramYear == 1 then
-            paramVsOptik = params.mw_form_vs_optik_1915 or 1
+        if paramYear == 1 or paramBooms == 1 then -- 1915 oder 1 Flügel: nur Vr0/Vr1
+            paramVsOptik = params.mw_form_vs_optik_2 or 1
         else
-            paramVsOptik = params.mw_form_vs_optik or 1
+            paramVsOptik = params.mw_form_vs_optik_3 or 1
         end
         local isNegative = params.mw_form_negative == 1 or false
         local hasZs1 = params.mw_form_zs1 == 2 and paramForm ~= 3 or false
@@ -45,6 +45,9 @@ function data()
         local booms
         local zs1Offset_z
         local signalType = params.mw_form_waypoint == 1 and "WAYPOINT" or "PATH_SIGNAL"
+        if params.mw_form_waypoint == 2 and params.mw_form_oneway == 1 then
+            signalType = "ONE_WAY_PATH_SIGNAL"
+        end
         if paramForm == 3 then
             signalType = "WAYPOINT"
         end
