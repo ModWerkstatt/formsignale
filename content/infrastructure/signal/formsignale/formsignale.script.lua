@@ -40,7 +40,7 @@ function data()
             paramVsOptik = params.mw_form_vs_optik_3 or 1
         end
         local isNegative = params.mw_form_negative == 1 or false
-        local hasZs1 = params.mw_form_zs1 == 1 and paramForm ~= 3 or false
+        local hasZs1 = params.mw_form_zs1 == 2 and paramForm ~= 3 or false
         local poleHeight
         local year
         local type
@@ -49,7 +49,7 @@ function data()
         local booms
         local zs1Offset_z
         local signalType = params.mw_form_waypoint == 1 and "WAYPOINT" or "PATH_SIGNAL"
-        if params.mw_form_waypoint == 2 and params.mw_form_oneway == 1 then
+        if params.mw_form_waypoint == 1 and params.mw_form_oneway == 1 then
             signalType = "ONE_WAY_PATH_SIGNAL"
         end
         if paramForm == 3 then
