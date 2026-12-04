@@ -326,6 +326,7 @@ function data()
 					params = {
 						key = "mw_form_waypoint",
 						threshold = "==2",
+                        fallback = "Disabled",
 					},
 				},
 			},

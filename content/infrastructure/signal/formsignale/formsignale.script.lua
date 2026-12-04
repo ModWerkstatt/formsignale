@@ -49,7 +49,7 @@ function data()
         local booms
         local zs1Offset_z
         local signalType = params.mw_form_waypoint == 1 and "WAYPOINT" or "PATH_SIGNAL"
-        if params.mw_form_waypoint == 1 and params.mw_form_oneway == 1 then
+        if params.mw_form_waypoint == 2 and params.mw_form_oneway == 1 then
             signalType = "ONE_WAY_PATH_SIGNAL"
         end
         if paramForm == 3 then
