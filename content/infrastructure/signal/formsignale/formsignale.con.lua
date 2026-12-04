@@ -103,11 +103,12 @@ function data()
 			},
 			{
 				key = "mw_form_height",
-				name = _("Masthöhe"),
-				values = { _("4m"), _("6m"), _("8m"), _("10m"), _("12m"), },
+				name = _("Masthöhe (m)"),
+				values = { _("4"), _("6"), _("8"), _("10"), _("12"), },
 				defaultIndex = 1,
 				tooltip = _("tooltip_height"),
 				uiType = "Button",
+				displayMode = "Horizontal",
 				postConstructionModifiable = true,
 				checkEnabledScript = {
 					fileName = "script/multiple_params.script@checkEnabledFn",
@@ -124,6 +125,7 @@ function data()
 				defaultIndex = 1,
 				tooltip = _("tooltip_height"),
 				uiType = "Button",
+				displayMode = "Horizontal",
 				postConstructionModifiable = true,
 				checkEnabledScript = {
 					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/greater_than.script@checkEnabledFn",
@@ -145,8 +147,8 @@ function data()
 				checkEnabledScript = {
 					fileName = "script/multiple_params.script@checkEnabledFn",
 					params = {
-						key = "mw_form_year;mw_form_type",
-						threshold = "==1;<3",
+						key = "mw_form_year;mw_form_type;mw_form_height",
+						threshold = "==1;<3;>2",
 					},
 				},
 			},
@@ -179,8 +181,8 @@ function data()
 				checkEnabledScript = {
 					fileName = "script/multiple_params.script@checkEnabledFn",
 					params = {
-						key = "mw_form_year;mw_form_type",
-        		threshold = "==1;<3",
+						key = "mw_form_year;mw_form_type;mw_form_booms_3",
+        		threshold = "==1;<3;==3",
 					},
 				},
 			},
@@ -196,8 +198,8 @@ function data()
 				checkEnabledScript = {
 					fileName = "script/multiple_params.script@checkEnabledFn",
 					params = {
-						key = "mw_form_year;mw_form_type",
-						threshold = ">1;<3",
+						key = "mw_form_year;mw_form_type|mw_form_year;mw_form_type;mw_form_booms_3",
+        		threshold = ">1;<3|==1;<3;<3",
 					},
 				},
 			},
@@ -244,10 +246,10 @@ function data()
 				uiType = "Button",
 				displayMode = "Horizontal",
 				checkEnabledScript = {
-					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/smaller_than.script@checkEnabledFn",
+					fileName = "script/multiple_params.script@checkEnabledFn",
 					params = {
-						key = "mw_form_year",
-						threshold = 3,
+						key = "mw_form_year;mw_form_type",
+        		threshold = "<3;<3",
 					},
 				},
 			},
@@ -257,7 +259,7 @@ function data()
 				values = { _("Yes"), _("No"), },
 				defaultIndex = 2,
 				tooltip = _("tooltip_negative"),
-				uiType = "CheckBox",
+				uiType = "Button",
 				displayMode = "Horizontal",
 				checkEnabledScript = {
 					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/equals.script@checkEnabledFn",
