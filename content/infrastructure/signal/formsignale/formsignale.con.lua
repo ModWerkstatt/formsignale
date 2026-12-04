@@ -1,6 +1,7 @@
 function data()
 
-	-- je nach Spieljahr ist nur einer der drei Jahres-Parameter vorhanden
+	-- je nach Spieljahr ist nur einer der drei Jahres-Parameter sichtbar, das Spiel liefert aber
+	-- alle (unsichtbare mit defaultIndex). Daher alle mit defaultIndex = 1 -> der größte Wert zählt
 	local YEAR = "mw_form_year_1915/mw_form_year_1930/mw_form_year"
 
 	return {
@@ -75,7 +76,7 @@ function data()
 				key = "mw_form_year_1930",
 				name = _("Jahr"),
 				values = { "1915", "1930", },
-				defaultIndex = 2,
+				defaultIndex = 1,
 				tooltip = _("tooltip_year"),
 				uiType = "Button",
 				displayMode = "Horizontal",
@@ -87,7 +88,7 @@ function data()
 				key = "mw_form_year",
 				name = _("Jahr"),
 				values = { "1915", "1930", "1948", },
-				defaultIndex = 3,
+				defaultIndex = 1,
 				tooltip = _("tooltip_year"),
 				uiType = "Button",
 				displayMode = "Horizontal",
@@ -135,7 +136,7 @@ function data()
 					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
 					params = {
 						key = "mw_form_type",
-						threshold = ">3",
+						threshold = "==3",
 					},
 				},
 			},

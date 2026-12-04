@@ -7,27 +7,9 @@ function data()
         local sideSuffix = isLeft and "left" or "right"
         local offset_x = params.mw_form_offset_x or 0
         local offset_y = isLeft and 2.15 or -2.15
-        local function validYear(v, max) -- depends on game year, might be only one value
-            v = tonumber(v)
-            if v and v >= 1 and v <= max and v == math.floor(v) then return v end
-            return nil
-        end
-        local paramYear
-        local gameYear = tonumber(params.year)
-        if gameYear then -- Spieljahr bekannt: passenden Parameter nehmen
-            if gameYear < 1930 then
-                paramYear = validYear(params.mw_form_year_1915, 1)
-            elseif gameYear < 1948 then
-                paramYear = validYear(params.mw_form_year_1930, 2)
-            else
-                paramYear = validYear(params.mw_form_year, 3)
-            end
-        end
-        paramYear = paramYear
-            or validYear(params.mw_form_year_1915, 1)
-            or validYear(params.mw_form_year_1930, 2)
-            or validYear(params.mw_form_year, 3)
-            or 3
+        -- Jahres-Varianten (yearFrom/yearTo): unsichtbare kommen mit defaultIndex = 1,
+        -- der größte Wert ist der ausgewählte
+        local paramYear = math.max(params.mw_form_year_1915 or 1, params.mw_form_year_1930 or 1, params.mw_form_year or 1)
         local paramForm = params.mw_form_type or 1
         local paramHeight
         if paramForm == 3 then -- Vsig
@@ -58,7 +40,7 @@ function data()
             paramVsOptik = params.mw_form_vs_optik_3 or 1
         end
         local isNegative = params.mw_form_negative == 1 or false
-        local hasZs1 = params.mw_form_zs1 == 2 and paramForm ~= 3 or false
+        local hasZs1 = params.mw_form_zs1 == 1 and paramForm ~= 3 or false
         local poleHeight
         local year
         local type
@@ -209,7 +191,7 @@ function data()
 
         -- concatenate model
         local resultingMesh = year .. type .. poleHeight .. signage .. negative .. booms
-debugPrint(resultingMesh)
+
 		-- build it
 		local edgeModels = {}
         table.insert(edgeModels, {
