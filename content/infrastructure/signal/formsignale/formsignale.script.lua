@@ -31,10 +31,20 @@ function data()
             and pickParam(params, "mw_form_optik_3", "mw_form_optik_2", 1)
             or pickParam(params, "mw_form_optik_2", "mw_form_optik_3", 1)
 
-        local paramBooms = (paramYear == 1)
-            and pickParam(params, "mw_form_booms_3", "mw_form_booms_2", 1)
-            or pickParam(params, "mw_form_booms_2", "mw_form_booms_3", 1)
-        local paramVsOptik = params.mw_form_vs_optik or 1
+        local paramBooms
+        if paramForm == 3 then
+            paramBooms = params.mw_form_booms_2 or 1
+        elseif paramYear == 1 then
+            paramBooms = pickParam(params, "mw_form_booms_3", "mw_form_booms_2", 1)
+        else
+            paramBooms = pickParam(params, "mw_form_booms_2", "mw_form_booms_3", 1)
+        end
+        local paramVsOptik
+        if paramYear == 1 then
+            paramVsOptik = params.mw_form_vs_optik_1915 or 1
+        else
+            paramVsOptik = params.mw_form_vs_optik or 1
+        end
         local isNegative = params.mw_form_negative == 1 or false
         local hasZs1 = params.mw_form_zs1 == 2 and paramForm ~= 3 or false
         local poleHeight
@@ -48,7 +58,7 @@ function data()
         if paramForm == 3 then
             signalType = "WAYPOINT"
         end
-´
+
 
         -- year
         if paramYear == 1 then
@@ -133,12 +143,8 @@ function data()
                 signage = "_vr0"
             elseif paramVsOptik == 2 then
                 signage = "_vr1"
-            elseif paramVsOptik >= 3 then
-                if paramYear == 1 then
-                    signage = "_vr1"
-                else
-                    signage = "_vr2"
-                end
+            else
+                signage = "_vr2"
             end
         end
 
@@ -149,13 +155,17 @@ function data()
 
         -- booms
         if paramForm == 3 then
-            -- Vorsignal: Ausleger folgen der Vr-Optik, keine Höhenbeschränkung
-            booms = (signage == "_vr2") and "_2fl" or ""
+            -- Vorsignal: _2fl erst ab 1930, und nur wenn gewählt oder durch _vr2 erzwungen
+            if paramYear > 1 and (paramBooms == 2 or signage == "_vr2") then
+                booms = "_2fl"
+            else
+                booms = ""
+            end
         elseif paramBooms == 2 then
             booms = "_2fl"
-        elseif paramBooms == 3 and paramForm ~= 3 then
+        elseif paramBooms == 3 then
             booms = "_3fl"
-            if paramHeight < 3 then -- for 4 or 6m we only have two booms
+            if paramHeight < 3 then -- bei 4/6m gibt es nur zwei Ausleger
                 booms = "_2fl"
             end
         else
@@ -177,10 +187,10 @@ function data()
         end
 
         -- specials and exceptions
-        if paramBooms == 1 and paramOptik == 3 then -- 1 boom but signage with two booms asked, reset to one boom
+        if paramForm ~= 3 and paramBooms == 1 and paramOptik == 3 then
             if paramForm == 1 then
                 signage = "_hp1" -- Hp2 - reset to Hp1
-            else 
+            else
                 signage = "_vr1" -- Vr2 - reset to Vr1
             end
         end

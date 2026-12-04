@@ -110,10 +110,10 @@ function data()
 				uiType = "Button",
 				postConstructionModifiable = true,
 				checkEnabledScript = {
-					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/smaller_than.script@checkEnabledFn",
+					fileName = "script/multiple_params.script@checkEnabledFn",
 					params = {
-							key = "mw_form_type",
-							threshold = 3,
+						key = "mw_form_type",
+        		threshold = "<3",
 					},
 				},
 			},
@@ -143,10 +143,10 @@ function data()
 				displayMode = "Horizontal",
 				postConstructionModifiable = true,
 				checkEnabledScript = {
-					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/equals.script@checkEnabledFn",
+					fileName = "script/multiple_params.script@checkEnabledFn",
 					params = {
-						key = "mw_form_year",
-						threshold = 1,
+						key = "mw_form_year;mw_form_type",
+						threshold = "==1;<3",
 					},
 				},
 			},
@@ -160,10 +160,10 @@ function data()
 				displayMode = "Horizontal",
 				postConstructionModifiable = true,
 				checkEnabledScript = {
-					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/greater_than.script@checkEnabledFn",
+					fileName = "script/multiple_params.script@checkEnabledFn",
 					params = {
-						key = "mw_form_year",
-						threshold = 1,
+    				key = "mw_form_year",
+    				threshold = ">1",
 					},
 				},
 			},
@@ -177,10 +177,10 @@ function data()
 				displayMode = "Horizontal",
 				postConstructionModifiable = true,
 				checkEnabledScript = {
-					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/equals.script@checkEnabledFn",
+					fileName = "script/multiple_params.script@checkEnabledFn",
 					params = {
-						key = "mw_form_year",
-						threshold = 1,
+						key = "mw_form_year;mw_form_type",
+        		threshold = "==1;<3",
 					},
 				},
 			},
@@ -194,10 +194,10 @@ function data()
 				displayMode = "Horizontal",
 				postConstructionModifiable = true,
 				checkEnabledScript = {
-					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/greater_than.script@checkEnabledFn",
+					fileName = "script/multiple_params.script@checkEnabledFn",
 					params = {
-						key = "mw_form_year",
-						threshold = 1,
+						key = "mw_form_year;mw_form_type",
+						threshold = ">1;<3",
 					},
 				},
 			},
@@ -211,10 +211,27 @@ function data()
 				displayMode = "Horizontal",
 				postConstructionModifiable = true,
 				checkEnabledScript = {
-					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/greater_than.script@checkEnabledFn",
+					fileName = "script/multiple_params.script@checkEnabledFn",
 					params = {
-						key = "mw_form_type",
-						threshold = 1,
+						key = "mw_form_year;mw_form_type",
+        		threshold = ">1;==3",
+					},
+				},
+			},
+			{
+				key = "mw_form_vs_optik_1915",
+				name = _("OptikType1vs"),
+				values = { _("Vr0"), _("Vr1"), },
+				defaultIndex = 2,
+				tooltip = _("tooltip_vs_optik"),
+				uiType = "Button",
+				displayMode = "Horizontal",
+				postConstructionModifiable = true,
+				checkEnabledScript = {
+					fileName = "script/multiple_params.script@checkEnabledFn",
+					params = {
+						key = "mw_form_year;mw_form_type",
+						threshold = "==1;==3",
 					},
 				},
 			},
