@@ -7,7 +7,27 @@ function data()
         local sideSuffix = isLeft and "left" or "right"
         local offset_x = params.mw_form_offset_x or 0
         local offset_y = isLeft and 2.15 or -2.15
-        local paramYear = params.mw_form_year or 1
+        local function validYear(v, max) -- depends on game year, might be only one value
+            v = tonumber(v)
+            if v and v >= 1 and v <= max and v == math.floor(v) then return v end
+            return nil
+        end
+        local paramYear
+        local gameYear = tonumber(params.year)
+        if gameYear then -- Spieljahr bekannt: passenden Parameter nehmen
+            if gameYear < 1930 then
+                paramYear = validYear(params.mw_form_year_1915, 1)
+            elseif gameYear < 1948 then
+                paramYear = validYear(params.mw_form_year_1930, 2)
+            else
+                paramYear = validYear(params.mw_form_year, 3)
+            end
+        end
+        paramYear = paramYear
+            or validYear(params.mw_form_year_1915, 1)
+            or validYear(params.mw_form_year_1930, 2)
+            or validYear(params.mw_form_year, 3)
+            or 3
         local paramForm = params.mw_form_type or 1
         local paramHeight
         if paramForm == 3 then -- Vsig

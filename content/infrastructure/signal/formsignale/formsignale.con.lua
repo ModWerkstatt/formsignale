@@ -1,5 +1,8 @@
 function data()
 
+	-- je nach Spieljahr ist nur einer der drei Jahres-Parameter vorhanden
+	local YEAR = "mw_form_year_1915/mw_form_year_1930/mw_form_year"
+
 	return {
 		availability = {
 		    yearFrom = 1915,
@@ -56,12 +59,12 @@ function data()
 		},
 		order = 1,
 		params = {
-			--[[{
+			{
 				key = "mw_form_year_1915",
 				name = _("Jahr"),
 				values = { "1915", },
 				defaultIndex = 1,
-				tooltip = _("tooltip_type"),
+				tooltip = _("tooltip_year"),
 				uiType = "Button",
 				displayMode = "Horizontal",
 				yearFrom = 1915,
@@ -73,13 +76,13 @@ function data()
 				name = _("Jahr"),
 				values = { "1915", "1930", },
 				defaultIndex = 2,
-				tooltip = _("tooltip_type"),
+				tooltip = _("tooltip_year"),
 				uiType = "Button",
 				displayMode = "Horizontal",
 				yearFrom = 1930,
 				yearTo = 1948,
 				postConstructionModifiable = true,
-			}, ]]
+			},
 			{
 				key = "mw_form_year",
 				name = _("Jahr"),
@@ -88,6 +91,8 @@ function data()
 				tooltip = _("tooltip_year"),
 				uiType = "Button",
 				displayMode = "Horizontal",
+				yearFrom = 1948,
+				yearTo = 0,
 				postConstructionModifiable = true,
 			},
 			{
@@ -146,7 +151,7 @@ function data()
 				checkEnabledScript = {
 					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
 					params = {
-						key = "mw_form_year;mw_form_type;mw_form_height",
+						key = YEAR .. ";mw_form_type;mw_form_height",
 						threshold = "==1;<3;>2",
 					},
 				},
@@ -163,7 +168,7 @@ function data()
 				checkEnabledScript = {
 					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
 					params = {
-						key = "mw_form_year|mw_form_year;mw_form_type;mw_form_height",
+						key = YEAR .. "|" .. YEAR .. ";mw_form_type;mw_form_height",
 						threshold = ">1|==1;<3;<3",
 					},
 				},
@@ -180,7 +185,7 @@ function data()
 				checkEnabledScript = {
 					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
 					params = {
-						key = "mw_form_year;mw_form_type;mw_form_height;mw_form_booms_3|mw_form_year;mw_form_type;mw_form_height;mw_form_booms_2|mw_form_year;mw_form_type;mw_form_booms_2",
+						key = YEAR .. ";mw_form_type;mw_form_height;mw_form_booms_3|" .. YEAR .. ";mw_form_type;mw_form_height;mw_form_booms_2|" .. YEAR .. ";mw_form_type;mw_form_booms_2",
 						threshold = "==1;<3;>2;==1|==1;<3;<3;==1|>1;<3;==1",
 					},
 				},
@@ -197,7 +202,7 @@ function data()
 				checkEnabledScript = {
 					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
 					params = {
-						key = "mw_form_year;mw_form_type;mw_form_height;mw_form_booms_3",
+						key = YEAR .. ";mw_form_type;mw_form_height;mw_form_booms_3",
 						threshold = "==1;<3;>2;==3",
 					},
 				},
@@ -214,7 +219,7 @@ function data()
 				checkEnabledScript = {
 					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
 					params = {
-						key = "mw_form_year;mw_form_type;mw_form_height;mw_form_booms_3|mw_form_year;mw_form_type;mw_form_height;mw_form_booms_2|mw_form_year;mw_form_type;mw_form_booms_2",
+						key = YEAR .. ";mw_form_type;mw_form_height;mw_form_booms_3|" .. YEAR .. ";mw_form_type;mw_form_height;mw_form_booms_2|" .. YEAR .. ";mw_form_type;mw_form_booms_2",
 						threshold = "==1;<3;>2;==2|==1;<3;<3;==2|>1;<3;==2",
 					},
 				},
@@ -231,7 +236,7 @@ function data()
 				checkEnabledScript = {
 					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
 					params = {
-						key = "mw_form_year;mw_form_type;mw_form_booms_2",
+						key = YEAR .. ";mw_form_type;mw_form_booms_2",
 						threshold = ">1;==3;==2",
 					},
 				},
@@ -248,7 +253,7 @@ function data()
 				checkEnabledScript = {
 					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
 					params = {
-						key = "mw_form_year;mw_form_type|mw_form_year;mw_form_type;mw_form_booms_2",
+						key = YEAR .. ";mw_form_type|" .. YEAR .. ";mw_form_type;mw_form_booms_2",
 						threshold = "==1;==3|>1;==3;==1",
 					},
 				},
@@ -264,7 +269,7 @@ function data()
 				checkEnabledScript = {
 					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
 					params = {
-						key = "mw_form_year;mw_form_type",
+						key = YEAR .. ";mw_form_type",
         		threshold = "<3;<3",
 					},
 				},
@@ -280,7 +285,7 @@ function data()
 				checkEnabledScript = {
 					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
 					params = {
-						key = "mw_form_year;mw_form_type",
+						key = YEAR .. ";mw_form_type",
 						threshold = "==3;<3",
 					},
 				},
