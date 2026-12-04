@@ -36,22 +36,19 @@ function data()
             or pickParam(params, "mw_form_booms_2", "mw_form_booms_3", 1)
         local paramVsOptik = params.mw_form_vs_optik or 1
         local isNegative = params.mw_form_negative == 1 or false
+        local hasZs1 = params.mw_form_zs1 == 2 and paramForm ~= 3 or false
         local poleHeight
         local year
         local type
         local signage
         local negative = "" -- default empty
         local booms
+        local zs1Offset_z
         local signalType = params.mw_form_waypoint == 1 and "WAYPOINT" or "PATH_SIGNAL"
         if paramForm == 3 then
             signalType = "WAYPOINT"
         end
-debugPrint("paramYear: ", paramYear)
-debugPrint("paramForm: ", paramForm)
-debugPrint("paramHeight: ", paramHeight)
-debugPrint("paramBooms: ", paramBooms)
-debugPrint("paramOptik: ", paramOptik)
-debugPrint("isNegative: ", isNegative)
+
         -- year
         if paramYear == 1 then
             year = "1915"
@@ -144,6 +141,7 @@ debugPrint("isNegative: ", isNegative)
             end
         end
 
+        -- negative boom
         if isNegative and paramForm ~= 3 then
             negative = "_nf"            
         end
@@ -159,6 +157,20 @@ debugPrint("isNegative: ", isNegative)
         else
             booms = ""
         end
+        
+        if hasZs1 then
+            if paramHeight == 1 then
+                zs1Offset_z = 1.3
+            elseif paramHeight == 2 then
+                zs1Offset_z = 2.6
+            elseif paramHeight == 3 then
+                zs1Offset_z = 4
+            elseif paramHeight == 4 then
+                zs1Offset_z = 6
+            elseif paramHeight == 5 then
+                zs1Offset_z = 8
+            end
+        end
 
         -- specials and exceptions
         if paramBooms == 1 and paramOptik == 3 then -- 1 boom but Hp2 - reset to Hp1
@@ -168,7 +180,7 @@ debugPrint("isNegative: ", isNegative)
 
         -- concatenate model
         local resultingMesh = year .. type .. poleHeight .. signage .. negative .. booms
-debugPrint(resultingMesh)
+
         -- BOC only fallback
         local modelPath = resultingMesh .. ".mdl"   -- ggf. mit Ordner-Präfix, wie es vorher war
         local resolvedId = modelPath
@@ -186,6 +198,17 @@ debugPrint(resultingMesh)
             	transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, offset_y, 0, 1 }
             }
         })
+
+        -- Zs1 - only from 1948
+        if hasZs1 then
+            table.insert(edgeModels, {
+                edgeOffset = -offset_x,
+                model = {
+                id = "optik_zs1.mdl",
+                    transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -0.35, offset_y, zs1Offset_z, 1 }
+                }
+            })
+        end
         
 
         -- result

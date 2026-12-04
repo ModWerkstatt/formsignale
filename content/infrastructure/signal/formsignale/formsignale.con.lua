@@ -235,6 +235,22 @@ function data()
 				},
 			},
 			{
+				key = "mw_form_zs1",
+				name = _("Zs1"),
+				values = { _("Yes"), _("No"), },
+				defaultIndex = 2,
+				tooltip = _("tooltip_negative"),
+				uiType = "CheckBox",
+				displayMode = "Horizontal",
+				checkEnabledScript = {
+					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/equals.script@checkEnabledFn",
+					params = {
+						key = "mw_form_year",
+						threshold = 3,
+					},
+				},
+			},			
+			{
 				key = "mw_form_trackpos",
 				name = _("TrackPos"),
 				values = { _("left"), _("right") },
