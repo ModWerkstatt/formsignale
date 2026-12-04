@@ -163,8 +163,25 @@ function data()
 				checkEnabledScript = {
 					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
 					params = {
-    				key = "mw_form_year",
-    				threshold = ">1",
+						key = "mw_form_year|mw_form_year;mw_form_type;mw_form_height",
+						threshold = ">1|==1;<3;<3",
+					},
+				},
+			},
+			{
+				key = "mw_form_optik_1",
+				name = _("OptikTypeHs"),
+				values = { _("Hp0"), _("Hp1"), },
+				defaultIndex = 2,
+				tooltip = _("tooltip_optik_hs"),
+				uiType = "Button",
+				displayMode = "Horizontal",
+				postConstructionModifiable = true,
+				checkEnabledScript = {
+					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
+					params = {
+						key = "mw_form_year;mw_form_type;mw_form_height;mw_form_booms_3|mw_form_year;mw_form_type;mw_form_height;mw_form_booms_2|mw_form_year;mw_form_type;mw_form_booms_2",
+						threshold = "==1;<3;>2;==1|==1;<3;<3;==1|>1;<3;==1",
 					},
 				},
 			},
@@ -180,8 +197,8 @@ function data()
 				checkEnabledScript = {
 					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
 					params = {
-						key = "mw_form_year;mw_form_type;mw_form_booms_3",
-        		threshold = "==1;<3;==3",
+						key = "mw_form_year;mw_form_type;mw_form_height;mw_form_booms_3",
+						threshold = "==1;<3;>2;==3",
 					},
 				},
 			},
@@ -197,8 +214,8 @@ function data()
 				checkEnabledScript = {
 					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
 					params = {
-						key = "mw_form_year;mw_form_type|mw_form_year;mw_form_type;mw_form_booms_3",
-        		threshold = ">1;<3|==1;<3;<3",
+						key = "mw_form_year;mw_form_type;mw_form_height;mw_form_booms_3|mw_form_year;mw_form_type;mw_form_height;mw_form_booms_2|mw_form_year;mw_form_type;mw_form_booms_2",
+						threshold = "==1;<3;>2;==2|==1;<3;<3;==2|>1;<3;==2",
 					},
 				},
 			},

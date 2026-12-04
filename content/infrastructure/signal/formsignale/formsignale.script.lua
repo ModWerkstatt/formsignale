@@ -16,17 +16,19 @@ function data()
             paramHeight = params.mw_form_height or 1
         end
         local paramBooms
-        if paramYear == 1 then
+        if paramYear == 1 and paramForm ~= 3 and paramHeight > 2 then -- 1915 ab 8m: bis 3 Flügel
             paramBooms = params.mw_form_booms_3 or 1
         else
             paramBooms = params.mw_form_booms_2 or 1
         end
 
         local paramOptik
-        if paramYear == 1 and paramForm ~= 3 and paramBooms == 3 then
-            paramOptik = params.mw_form_optik_3 or 1
-        else
+        if paramBooms == 1 then -- 1 Flügel: Hp0/Hp1
+            paramOptik = params.mw_form_optik_1 or 1
+        elseif paramBooms == 2 then -- 2 Flügel: Hp0/Hp1/Hp2
             paramOptik = params.mw_form_optik_2 or 1
+        else -- 3 Flügel: Hp0/Hp1/Hp2/Hp3
+            paramOptik = params.mw_form_optik_3 or 1
         end
 
         local paramVsOptik
@@ -100,12 +102,8 @@ function data()
                 signage = "_hp0"
             elseif paramOptik == 2 then -- Hp1
                 signage = "_hp1"
-            elseif paramOptik == 3 then -- Hp2 
-                if paramHeight < 3 then
-                    signage = "_hp1"    
-                else
-                    signage = "_hp2"
-                end
+            elseif paramOptik == 3 then -- Hp2
+                signage = "_hp2"
             elseif paramOptik == 4 then
                 if paramHeight < 3 then
                     signage = "_hp1"
@@ -191,7 +189,7 @@ function data()
 
         -- concatenate model
         local resultingMesh = year .. type .. poleHeight .. signage .. negative .. booms
-
+debugPrint(resultingMesh)
 		-- build it
 		local edgeModels = {}
         table.insert(edgeModels, {
