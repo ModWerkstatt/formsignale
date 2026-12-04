@@ -57,8 +57,8 @@
 		"tooltip_negative": "Select a negative (inverted) signal arm",
 		"tooltip_zs1": "Add a Zs 1 (substitute signal) indicator?",
 		"tooltip_trackpos": "Select the position along the track",
-		"tooltip_waypoint": "Waypoint (yes/no)",
-		"tooltip_oneway": "One-way signal (yes/no) (only if not a waypoint)",
+		"tooltip_waypoint": "Waypoint yes or no",
+		"tooltip_oneway": "One-way signal yes or no (only if not a waypoint)",
 		"tooltip_offset": "Offset along the track"
 
 	},
