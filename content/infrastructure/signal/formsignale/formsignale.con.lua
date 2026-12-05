@@ -108,7 +108,7 @@ function data()
 			},
 			{
 				key = "mw_form_height",
-				name = _("Masthoehe"),
+				name = _("MasthoeheHs"),
 				values = { "4", "6", "8", "10", "12", },
 				defaultIndex = 1,
 				tooltip = _("tooltip_height_hs"),
@@ -125,8 +125,8 @@ function data()
 			},
 			{
 				key = "mw_form_vs_height",
-				name = _("Masthoehe"),
-				values = { "3m", "5m", },
+				name = _("MasthoeheVs"),
+				values = { "3", "5", },
 				defaultIndex = 1,
 				tooltip = _("tooltip_height_vs"),
 				uiType = "Button",
@@ -136,7 +136,7 @@ function data()
 					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
 					params = {
 						key = "mw_form_type",
-						threshold = "==3",
+						threshold = ">1",
 					},
 				},
 			},
@@ -169,8 +169,8 @@ function data()
 				checkEnabledScript = {
 					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
 					params = {
-						key = YEAR .. "|" .. YEAR .. ";mw_form_type;mw_form_height",
-						threshold = ">1|==1;<3;<3",
+						key = YEAR .. ";mw_form_type|" .. YEAR .. ";mw_form_type;mw_form_height",
+						threshold = ">1;<3|==1;<3;<3",
 					},
 				},
 			},
@@ -226,6 +226,23 @@ function data()
 				},
 			},
 			{
+				key = "mw_form_vs_booms",
+				name = _("BoomTypeVs"),
+				values = { _("1 Flügel"), _("2 Flügel"), },
+				defaultIndex = 1,
+				tooltip = _("tooltip_booms_vs"),
+				uiType = "Button",
+				displayMode = "Horizontal",
+				postConstructionModifiable = true,
+				checkEnabledScript = {
+					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
+					params = {
+						key = YEAR .. ";mw_form_type",
+						threshold = ">1;>1",
+					},
+				},
+			},
+			{
 				key = "mw_form_vs_optik_3",
 				name = _("OptikTypeVs"),
 				values = { _("Vr0"), _("Vr1"), _("Vr2"), },
@@ -237,8 +254,8 @@ function data()
 				checkEnabledScript = {
 					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
 					params = {
-						key = YEAR .. ";mw_form_type;mw_form_booms_2",
-						threshold = ">1;==3;==2",
+						key = YEAR .. ";mw_form_type;mw_form_vs_booms",
+						threshold = ">1;>1;==2",
 					},
 				},
 			},
@@ -254,8 +271,8 @@ function data()
 				checkEnabledScript = {
 					fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
 					params = {
-						key = YEAR .. ";mw_form_type|" .. YEAR .. ";mw_form_type;mw_form_booms_2",
-						threshold = "==1;==3|>1;==3;==1",
+						key = YEAR .. ";mw_form_type|" .. YEAR .. ";mw_form_type;mw_form_vs_booms",
+						threshold = "==1;>1|>1;>1;==1",
 					},
 				},
 			},

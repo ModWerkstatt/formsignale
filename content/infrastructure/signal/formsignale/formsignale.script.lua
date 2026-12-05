@@ -1,232 +1,149 @@
 function data()
 
-	return {
-		updateFn = function(captureParams, params)
+    -- Abstand Vorsignal vor dem Hauptsignal bei "Hsig mit Vsig" (in Fahrtrichtung, m)
+    -- falls das Vsig hinter dem Hsig steht: Vorzeichen umdrehen
+    local VS_DISTANCE = -2.5
 
-		local isLeft = params.mw_form_trackpos == 1
-        local sideSuffix = isLeft and "left" or "right"
-        local offset_x = params.mw_form_offset_x or 0
-        local offset_y = isLeft and 2.15 or -2.15
-        -- Jahres-Varianten (yearFrom/yearTo): unsichtbare kommen mit defaultIndex = 1,
-        -- der größte Wert ist der ausgewählte
-        local paramYear = math.max(params.mw_form_year_1915 or 1, params.mw_form_year_1930 or 1, params.mw_form_year or 1)
-        local paramForm = params.mw_form_type or 1
-        local paramHeight
-        if paramForm == 3 then -- Vsig
-            paramHeight = params.mw_form_vs_height or 1
-        else -- Hsig
-            paramHeight = params.mw_form_height or 1
-        end
-        local paramBooms
-        if paramYear == 1 and paramForm ~= 3 and paramHeight > 2 then -- 1915 ab 8m: bis 3 Flügel
-            paramBooms = params.mw_form_booms_3 or 1
-        else
-            paramBooms = params.mw_form_booms_2 or 1
-        end
+    local YEARS = { "1915", "1930", "1948" }
+    local HS_HEIGHTS = { "_4m", "_6m", "_8m", "_10m", "_12m" }
+    local VS_HEIGHTS = { "_3m", "_5m" }
+    local ZS1_OFFSET_Z = { 1.3, 2.6, 4, 6, 8 }
 
-        local paramOptik
-        if paramBooms == 1 then -- 1 Flügel: Hp0/Hp1
-            paramOptik = params.mw_form_optik_1 or 1
-        elseif paramBooms == 2 then -- 2 Flügel: Hp0/Hp1/Hp2
-            paramOptik = params.mw_form_optik_2 or 1
-        else -- 3 Flügel: Hp0/Hp1/Hp2/Hp3
-            paramOptik = params.mw_form_optik_3 or 1
-        end
+    -- Hauptsignal: Modellname + Höhenindex (für Zs1)
+    local function hsigModel(params, paramYear)
+        local height = params.mw_form_height or 1
 
-        local paramVsOptik
-        if paramYear == 1 or paramBooms == 1 then -- 1915 oder 1 Flügel: nur Vr0/Vr1
-            paramVsOptik = params.mw_form_vs_optik_2 or 1
-        else
-            paramVsOptik = params.mw_form_vs_optik_3 or 1
-        end
-        local isNegative = params.mw_form_negative == 1 or false
-        local hasZs1 = params.mw_form_zs1 == 2 and paramForm ~= 3 or false
-        local poleHeight
-        local year
-        local type
-        local signage
-        local negative = "" -- default empty
         local booms
-        local zs1Offset_z
-        local signalType = params.mw_form_waypoint == 1 and "WAYPOINT" or "PATH_SIGNAL"
-        if params.mw_form_waypoint == 2 and params.mw_form_oneway == 1 then
-            signalType = "ONE_WAY_PATH_SIGNAL"
-        end
-        if paramForm == 3 then
-            signalType = "WAYPOINT"
-        end
-
-
-        -- year
-        if paramYear == 1 then
-            year = "1915"
-        elseif paramYear == 2 then
-            year = "1930"
-        elseif paramYear == 3 then
-            year = "1948"
-        end 
-
-        -- type
-        if paramForm == 1 then
-            type = "_hsig"
-        elseif paramForm == 2 then
-            type = "_hsig_vsig"
-        elseif paramForm == 3 then
-            type = "_vsig"
-        end
-
-        -- height
-        if paramForm == 1 then -- Hsig
-            if paramHeight == 1 then
-                poleHeight = "_4m"
-            elseif paramHeight == 2 then
-                poleHeight = "_6m"
-            elseif paramHeight == 3 then
-                poleHeight = "_8m"
-            elseif paramHeight == 4 then
-                poleHeight = "_10m"
-            elseif paramHeight == 5 then
-                poleHeight = "_12m"    
-            end
-        elseif paramForm == 2 then -- Hsig+Vsig
-            poleHeight = "_12m" -- dummy
-        elseif paramForm == 3 then -- Vsig
-            if paramHeight == 1 then
-                poleHeight = "_3m"
-            elseif paramHeight == 2 then
-                poleHeight = "_5m"
-            end
-        end
-
-        -- signage
-        if paramForm == 1 then -- Hsig
-            if paramOptik == 1 then -- Hp0
-                signage = "_hp0"
-            elseif paramOptik == 2 then -- Hp1
-                signage = "_hp1"
-            elseif paramOptik == 3 then -- Hp2
-                signage = "_hp2"
-            elseif paramOptik == 4 then
-                if paramHeight < 3 then
-                    signage = "_hp1"
-                else
-                    signage = "_hp3"
-                end
-
-                if paramBooms < 2 then
-                    signage = "_hp1"
-                elseif paramBooms < 3 then
-                    signage = "_hp2"
-                end
-            end
-        elseif paramForm == 2 then -- Hsig+Vsig
-            if paramOptik == 1 then
-                signage = "_vr0"
-            elseif paramOptik == 2 then
-                signage = "_vr1"
-            elseif paramOptik >= 3 then
-                if paramYear == 1 then
-                    signage = "_vr1"
-                else
-                    signage = "_vr2"
-                end
-            end
-        elseif paramForm == 3 then -- Vsig
-            if paramVsOptik == 1 then
-                signage = "_vr0"
-            elseif paramVsOptik == 2 then
-                signage = "_vr1"
-            else
-                signage = "_vr2"
-            end
-        end
-
-        -- negative boom
-        if isNegative and paramForm ~= 3 then
-            negative = "_nf"            
-        end
-
-        -- booms
-        if paramForm == 3 then
-            -- Vorsignal: _2fl erst ab 1930, und nur wenn gewählt oder durch _vr2 erzwungen
-            if paramYear > 1 and (paramBooms == 2 or signage == "_vr2") then
-                booms = "_2fl"
-            else
-                booms = ""
-            end
-        elseif paramBooms == 2 then
-            booms = "_2fl"
-        elseif paramBooms == 3 then
-            booms = "_3fl"
-            if paramHeight < 3 then -- bei 4/6m gibt es nur zwei Ausleger
-                booms = "_2fl"
-            end
+        if paramYear == 1 and height > 2 then -- 1915 ab 8m: bis 3 Flügel
+            booms = params.mw_form_booms_3 or 1
         else
-            booms = ""
+            booms = params.mw_form_booms_2 or 1
         end
-        
-        if hasZs1 then
-            if paramHeight == 1 then
-                zs1Offset_z = 1.3
-            elseif paramHeight == 2 then
-                zs1Offset_z = 2.6
-            elseif paramHeight == 3 then
-                zs1Offset_z = 4
-            elseif paramHeight == 4 then
-                zs1Offset_z = 6
-            elseif paramHeight == 5 then
-                zs1Offset_z = 8
+
+        local optik
+        if booms == 1 then -- 1 Flügel: Hp0/Hp1
+            optik = params.mw_form_optik_1 or 1
+        elseif booms == 2 then -- 2 Flügel: Hp0/Hp1/Hp2
+            optik = params.mw_form_optik_2 or 1
+        else -- 3 Flügel: Hp0/Hp1/Hp2/Hp3
+            optik = params.mw_form_optik_3 or 1
+        end
+
+        local signage
+        if optik == 1 then
+            signage = "_hp0"
+        elseif optik == 2 or booms == 1 then -- Hp2 mit 1 Flügel gibt es nicht
+            signage = "_hp1"
+        elseif optik == 3 or booms == 2 then
+            signage = "_hp2"
+        else
+            signage = "_hp3"
+        end
+
+        local negative = ""
+        if params.mw_form_negative == 1 then
+            negative = "_nf"
+        end
+
+        local boomSuffix = ""
+        if booms == 2 then
+            boomSuffix = "_2fl"
+        elseif booms == 3 then
+            boomSuffix = height < 3 and "_2fl" or "_3fl" -- bei 4/6m gibt es nur zwei Ausleger
+        end
+
+        return YEARS[paramYear] .. "_hsig" .. (HS_HEIGHTS[height] or HS_HEIGHTS[1]) .. signage .. negative .. boomSuffix, height
+    end
+
+    -- Vorsignal: Modellname
+    local function vsigModel(params, paramYear)
+        local height = params.mw_form_vs_height or 1
+        local booms = paramYear > 1 and (params.mw_form_vs_booms or 1) or 1
+
+        local optik
+        if paramYear == 1 or booms == 1 then -- 1915 oder 1 Flügel: nur Vr0/Vr1
+            optik = params.mw_form_vs_optik_2 or 1
+        else
+            optik = params.mw_form_vs_optik_3 or 1
+        end
+
+        local signage
+        if optik == 1 then
+            signage = "_vr0"
+        elseif optik == 2 then
+            signage = "_vr1"
+        else
+            signage = "_vr2"
+        end
+
+        -- _2fl erst ab 1930, und nur wenn gewählt oder durch _vr2 erzwungen
+        local boomSuffix = ""
+        if paramYear > 1 and (booms == 2 or signage == "_vr2") then
+            boomSuffix = "_2fl"
+        end
+
+        return YEARS[paramYear] .. "_vsig" .. (VS_HEIGHTS[height] or VS_HEIGHTS[1]) .. signage .. boomSuffix
+    end
+
+    return {
+        updateFn = function(captureParams, params)
+
+            local isLeft = params.mw_form_trackpos == 1
+            local offset_x = params.mw_form_offset_x or 0
+            local offset_y = isLeft and 2.15 or -2.15
+            -- Jahres-Varianten (yearFrom/yearTo): unsichtbare kommen mit defaultIndex = 1,
+            -- der größte Wert ist der ausgewählte
+            local paramYear = math.max(params.mw_form_year_1915 or 1, params.mw_form_year_1930 or 1, params.mw_form_year or 1)
+            local paramForm = params.mw_form_type or 1 -- 1 Hsig, 2 Hsig mit Vsig, 3 Vsig
+
+            local signalType = params.mw_form_waypoint == 1 and "WAYPOINT" or "PATH_SIGNAL"
+            if params.mw_form_waypoint == 2 and params.mw_form_oneway == 1 then
+                signalType = "ONE_WAY_PATH_SIGNAL"
             end
-        end
 
-        -- specials and exceptions
-        if paramForm ~= 3 and paramBooms == 1 and paramOptik == 3 then
-            if paramForm == 1 then
-                signage = "_hp1" -- Hp2 - reset to Hp1
-            else
-                signage = "_vr1" -- Vr2 - reset to Vr1
+            local edgeModels = {}
+            local function place(id, x, z)
+                table.insert(edgeModels, {
+                    edgeOffset = -offset_x,
+                    model = {
+                        id = id,
+                        transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x or 0, offset_y, z or 0, 1 }
+                    }
+                })
             end
-        end
 
+            -- Hauptsignal (Typ 1 und 2)
+            if paramForm ~= 3 then
+                local hsMesh, height = hsigModel(params, paramYear)
+                place(resolve(hsMesh .. ".mdl"))
 
-        -- concatenate model
-        local resultingMesh = year .. type .. poleHeight .. signage .. negative .. booms
+                -- Zs1 - only from 1948
+                if params.mw_form_zs1 == 2 then
+                    place("optik_zs1.mdl", -0.35, ZS1_OFFSET_Z[height])
+                end
+            end
 
-		-- build it
-		local edgeModels = {}
-        table.insert(edgeModels, {
-            edgeOffset = -offset_x,
-            model = {
-               id = resolve(resultingMesh .. ".mdl"),
-            	transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, offset_y, 0, 1 }
+            -- Vorsignal (Typ 2: vor dem Hsig, Typ 3: allein)
+            if paramForm ~= 1 then
+                local vsMesh = vsigModel(params, paramYear)
+                place(resolve(vsMesh .. ".mdl"), paramForm == 2 and VS_DISTANCE or 0)
+            end
+
+            if paramForm == 3 then
+                signalType = "WAYPOINT"
+            end
+
+            local result = {}
+            result.signal = {
+                soundevent = "",
+                type = signalType,
             }
-        })
+            result.edgeModels = edgeModels
+            result.cost = 20000
+            result.maintenanceCost = 5000
 
-        -- Zs1 - only from 1948
-        if hasZs1 then
-            table.insert(edgeModels, {
-                edgeOffset = -offset_x,
-                model = {
-                id = "optik_zs1.mdl",
-                    transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -0.35, offset_y, zs1Offset_z, 1 }
-                }
-            })
+            return result
         end
-        
-
-        -- result
-        local result = {}
-        result.signal = {
-		    soundevent = "",
-			type = signalType,
-	    }
-        result.edgeModels = edgeModels
-		result.cost = 20000
-		result.maintenanceCost = 5000
-
-		return result
-
-	end
-	}
+    }
 
 end
