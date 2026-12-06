@@ -1,7 +1,6 @@
 function data()
 
     -- Abstand Vorsignal vor dem Hauptsignal bei "Hsig mit Vsig" (in Fahrtrichtung, m)
-    -- falls das Vsig hinter dem Hsig steht: Vorzeichen umdrehen
     local VS_DISTANCE = -2.5
 
     local YEARS = { "1915", "1930", "1948" }
@@ -118,7 +117,7 @@ function data()
                 place(resolve(hsMesh .. ".mdl"))
 
                 -- Zs1 - only from 1948
-                if params.mw_form_zs1 == 2 then
+                if params.mw_form_zs1 == 1 then
                     place("optik_zs1.mdl", -0.35, ZS1_OFFSET_Z[height])
                 end
             end
