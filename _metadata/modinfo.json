@@ -18,5 +18,8 @@
     "tags": [
         "Signal"
     ],
+	"dependencies": [
+		"6410801"
+    ],
     "url": "https://modwerkstatt.com/downloads/tpf3/formsignale"
 }
