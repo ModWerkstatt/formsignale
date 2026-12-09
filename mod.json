@@ -3,7 +3,7 @@
         {
             "mod": {
                 "modId": "mw_signalkomponenten",
-                "revisionMin": 5,
+                "revisionMin": 7,
                 "revisionMax": -1
             },
             "modInfo": {
