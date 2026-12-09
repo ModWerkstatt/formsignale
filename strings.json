@@ -62,7 +62,9 @@
 		"tooltip_trackpos": "Select the position along the track",
 		"tooltip_waypoint": "Waypoint yes or no",
 		"tooltip_oneway": "One-way signal yes or no (only if not a waypoint)",
-		"tooltip_offset": "Offset along the track"
+		"tooltip_offset": "Offset along the track",
+		"always_available_name": "Form signals always available?",
+		"always_available_tooltip": "Removes the start and end year: the form signals and all design types (1915, 1930, 1948) can be built at any time."
 
 	},
 	"de": {
@@ -128,7 +130,9 @@
 		"tooltip_trackpos": "Position am Gleis auswählen",
 		"tooltip_waypoint": "Wegpunkt ja oder nein",
 		"tooltip_oneway": "Einbahnsignal ja oder nein (nur wenn nicht Wegpunkt)",
-		"tooltip_offset": "Verschub entlang des Gleises"
+		"tooltip_offset": "Verschub entlang des Gleises",
+		"always_available_name": "Formsignale immer verfügbar?",
+		"always_available_tooltip": "Entfernt Start- und Endjahr: Die Formsignale und alle Bauformen (1915, 1930, 1948) sind jederzeit baubar."
 
 	}
 }

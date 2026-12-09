@@ -8,7 +8,7 @@
             },
             "modInfo": {
                 "displayName": "ModWerkstatt Signal Components",
-                 "url": "https://modwerkstatt.com/downloads/tpf3/signalkomponenten"
+                "url": "https://modwerkstatt.com/downloads/tpf3/signalkomponenten"
             },
             "loadBefore": true,
             "optional": false
@@ -16,7 +16,19 @@
     ],
     "incompatibilities": null,
     "modId": "mw_formsignale",
-    "params": null,
+    "params": [
+        {
+            "key": "mw_form_always_available",
+            "name": "always_available_name",
+            "tooltip": "always_available_tooltip",
+            "uiType": "ComboBox",
+            "values": [
+                "No",
+                "Yes"
+            ],
+            "defaultIndex": 0
+        }
+    ],
     "postRunScript": {
         "fileName": ""
     },
@@ -25,7 +37,7 @@
     },
     "revision": 1,
     "runScript": {
-        "fileName": ""
+        "fileName": "mw_formsignale::mod.script@runFn"
     },
     "severityAdd": "None",
     "severityRemove": "Warning"
