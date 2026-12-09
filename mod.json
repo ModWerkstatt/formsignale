@@ -35,7 +35,7 @@
     "preRunScript": {
         "fileName": ""
     },
-    "revision": 1,
+    "revision": 2,
     "runScript": {
         "fileName": "mw_formsignale::mod.script@runFn"
     },
